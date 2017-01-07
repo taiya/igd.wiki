@@ -44,7 +44,7 @@ To import a sprite to Unity, all you have to do is take any supported image form
 
 For this lab, save and use the image below:
 
-![Tank Sprite](https://github.com/ataiya/igd-private/blob/master/assets/Tank.png)
+![Tank Sprite](https://github.com/ataiya/igd/blob/master/assets/Tank.png)
 
 After importing a sprite, click on it in the Unity editor in the project assets folder view. You'll see to the right that the inspector shows its import settings. Right now the texture type should be "Sprite (2D and UI)" and we shouldn't have to change anything. Just something important to note for future use.
 
@@ -54,7 +54,7 @@ Repeat this process to add the second sprite below which will serve as our backg
 
 IF you complete this lab with time to spare, try figuring out how to use the below sprite as a tiled background for your tank.
 
-![Background Sprite](https://github.com/ataiya/igd-private/blob/master/assets/Dirt.png)
+![Background Sprite](https://github.com/ataiya/igd/blob/master/assets/Dirt.png)
 
 # Saving the Scene
 

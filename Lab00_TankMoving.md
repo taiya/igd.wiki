@@ -84,8 +84,8 @@ We want our tank to move forward and backward, and to be able to turn left and r
 Start by decalaring 3 public fields inside our new TankMovement class:
 
 ```
-public float forwardSpeed;
-public float backwardSpeed;
+public float forwardMovement;
+public float backwardMovement;
 public float turnRate;
 ```
 

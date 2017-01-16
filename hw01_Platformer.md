@@ -36,7 +36,7 @@ Total | 70%
 #### The last 30% of your grade will come from any combination of the below:
 Task | Percent Value
 --- | ---
-(Recommended) Implement your own Physics (not using Unity) | 20%
+(Recommended) Implement your own Physics (not using Unity) | 10%
 (Recommended) Implement your own Collisions (not using Unity) | 10%
 (Easy) Implement some kind of scoring system with in-game UI | 10%
 (Easy) Add additional moving hazards which behave differently than rolling ones | 10%

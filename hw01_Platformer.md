@@ -36,8 +36,8 @@ Total | 70%
 #### The last 30% of your grade will come from any combination of the below:
 Task | Percent Value
 --- | ---
-(Recommended) Implement your own Physics (not using Unity) | 10%
-(Recommended) Implement your own Collisions (not using Unity) | 10%
+(Recommended) Implement your own Physics (not using Unity's built-in) | 10%
+(Recommended) Implement your own Collisions (not using Unity's built-in) | 10%
 (Easy) Implement some kind of scoring system with in-game UI | 10%
 (Easy) Add additional moving hazards which behave differently than rolling ones | 10%
 (Intermediate) Add [screen shake](https://www.youtube.com/watch?v=AJdEqssNZ-U) on character death | 15%

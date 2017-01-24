@@ -24,7 +24,7 @@ However, since we want to create a physics-based game with gravitational forces,
 
 And since our game is in space, we want to change the "Gravity Scale" value to 0, making our meteor float in zero G.
 
-![Rigidbody 2D](https://github.com/ataiya/igd-private/blob/master/assets/rigidbody2Dcomp.png)
+![Rigidbody 2D](https://github.com/ataiya/igd/blob/master/assets/rigidbody2Dcomp.png)
 
 ## Referencing Our Rigidbody
 
@@ -148,7 +148,7 @@ In your scene there should be an game object named "Boundary". If you expand it,
 
 Start by making sure each collider has "Is Trigger" set to true in the inspector. You can select them all to change them all at once.
 
-![Trigger Box](https://github.com/ataiya/igd-private/blob/master/assets/collider2Dtrigger.png)
+![Trigger Box](https://github.com/ataiya/igd/blob/master/assets/collider2Dtrigger.png)
 
 With that set, we're going to make an OutOfBounds.cs script and attach it to each of our boundary triggers. Similar to Awake(), Update(), Unity has events for when a trigger collider is fired. The event for this is:
 ```
@@ -203,7 +203,7 @@ To actually make use of this, you'll need to make a level 2. Make sure you save 
 
 One last important step is to add the new level to Unity's build process, otherwise the SceneManager won't see it. Go "File > Build Settings" and you'll see a window displaying the levels in your build. Click the "Add Open Scenes" button to add level2 to the build.
 
-![Build Settings](https://github.com/ataiya/igd-private/blob/master/assets/buildsettings.png)
+![Build Settings](https://github.com/ataiya/igd/blob/master/assets/buildsettings.png)
 
 Remember to make the goal game object's collider a trigger.
 

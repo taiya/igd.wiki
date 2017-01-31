@@ -72,3 +72,6 @@ Inside, add code that resolves the detected collision with a teleportation and a
 As a bonus, you can also implement detection of collisions between circles. To do so, set the _Override Detection_ option on the CustomCollider component to true for each prefab, then fill out the last TODO section. For each possible pair, you need to check whether the circles are overlapping, then call ResolveCollision on each with the other as an argument.
 
 Once you get this working, check again to see how many objects it takes to get the fps below 20. What is different between this algorithm and the built-in collision detection that makes it so much slower?
+
+#Switching Colliders
+Add the ColliderSwitcher.cs script to each prefab to switch between various colliders.

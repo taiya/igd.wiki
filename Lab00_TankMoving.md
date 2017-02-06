@@ -180,3 +180,8 @@ Scan the API documentation for the [Transform class](https://docs.unity3d.com/Sc
 # Further Material
 - Scan the API documentation for the [Transform class](https://docs.unity3d.com/ScriptReference/Transform.html)
 - [Unity's official learning portal](https://unity3d.com/learn)
+
+# Saving the project into your workspace
+In order to save your projects in your personal network mounted hdrive in OSX so that you can access them from any machine in the lab please follow the steps given below.
+* Open Terminal - `Cmd + Space` -> This will open `Spotlight Search` -> Type `Terminal` and press `Enter`.
+* Navigate to your workspace

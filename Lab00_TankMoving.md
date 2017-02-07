@@ -185,5 +185,5 @@ Scan the API documentation for the [Transform class](https://docs.unity3d.com/Sc
 In order to save your projects in your personal network mounted hdrive in OSX so that you can access them from any machine in the lab please follow the steps given below.
 * Open Terminal - `Cmd + Space` -> This will open `Spotlight Search` -> Type `Terminal` and press `return`.
 * Navigate to your workspace - Type `cd` and press `return` to ensure that you are in the `~/` directory -> Type `cd ../../Volumes/<your-username>/` and press `return` to enter into your workspace.
-* Let your project directory's name be <project-name> and assume your project is on `Desktop`, type in the following command to move the whole project directory into your workspace - `mv ~/Desktop/<project-name>/ ./`
+* Let your project directory's name be `<project-name>` and assume your project is on `Desktop`, type in the following command to move the whole project directory into your workspace - `mv ~/Desktop/<project-name>/ ./`
 * Once your project is moved into your workspace you can check that project is moved properly by typing `ls` in the terminal. This will give you the list of all the contents in your directory (or) space.

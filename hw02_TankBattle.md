@@ -11,11 +11,12 @@ You are provided with a basic starter project in the folder hw02_TankBattle that
 #### The core tasks are as follows:
 Task | Percent Value
 --- | ---
-Implement player tank movement and firing with mouse for aiming, and keyboard for moving | 20%
+Implement player tank movement and firing with mouse for aiming, and keyboard for moving | 15%
 Implement FSM for AI tank behaviour (states for patrolling, attacking, fleeing) | 20%
 Play appropriate audio clips for game events (cannon firing, explosions, etc.) | 10%
 Include particle effects for cannon firing (sparks), explosions (debris), and movement (dust) | 10%
 Include dynamic lighting for explosions and tank headlights | 10%
+Live demo of the game | 5% 
 --- | ---
 Total | 70%
 

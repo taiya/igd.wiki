@@ -32,16 +32,6 @@ Fleeing will be similar to attacking, but moving away from the player while shoo
 
 At this point you may notice that you can easily stay outside the AI tanks' detection range and shoot at them without them shooting back. Go into Tank.cs in the `ApplyDamage()` function and fill in the TODO. What should happen when you damage an enemy tank?
 
-# Sound Effects
-
-In the Sound folder you will find two audio files: a cannon shot and a bullet impact. Add AudioSource components to the player and AI tanks, as well as their cannons, setting each to use the appropriate audio clip. Make sure that each has 'play on awake' disabled and 'spatial blend' set to 1.
-
-![](https://github.com/ataiya/igd/blob/master/assets/audio_source.png?raw=true)
-
-Audio source components can be triggered by calling their `Play()` methods. Fill in the TODOs in Tank.cs and Cannon.cs so that the sound effects play on cannon fire or bullet impact events.
-
-Finally, add an AudioListener component to the player tank. This component represents the location of the player's ears in the game world. Sounds originating from sources in a particular direction from the listener will be played at a higher volume from the corresponding speaker, and sounds from further away will be more faint.
-
 # AI Improvements
 
 The AI in this lab is very basic and you will need a more advanced system for homework 2. Specifically, think about how you can extend this model to handle scene obstacles, correct aim to compensate for player movement, and move evasively.

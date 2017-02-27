@@ -86,7 +86,7 @@ If you want particles to have some randomness to their motion, you can enable th
 
 # Sound Effects
 
-![](https://github.com/ataiya/igd-private/blob/master/assets/audio_source.png?raw=true)
+![](https://github.com/ataiya/igd/blob/master/assets/audio_source.png?raw=true)
 
 3D sound requires two kinds of object to work: AudioSources and an AudioListener. Keeping track of the locations of the sources and listener allows the audio to be spatialized. AudioSources can work in two ways: they can be set to play their audio clips automatically with the option to loop, or they can be triggered from a script using AudioSource.Play().
 

@@ -12,7 +12,7 @@ A rigged model can be imported like any other, simply find the model in the asse
 
 To actually animate our mesh we need an Animation Controller, which is a type of asset that describes a state machine where each state corresponds to an animation. The animation controller can be assigned a number of parameters that control the transitions between states. Open the provided `CharacterController` asset and take note of how the states and parameters are set up.
 
-To use the animation controller, drag it into the controller slot in the `Animator` component on you character game object. Then add the provided `CharacterControl` script to this object. The script will set the parameters of the controller based on input provided with the WASD keys. 
+To use the animation controller, drag it into the controller slot in the `Animator` component on your character game object. Then add the provided `CharacterControl` script to this object. The script will set the parameters of the controller based on input provided with the WASD keys. 
 
 ![](https://github.com/ataiya/igd/blob/master/assets/animation_controller.png?raw=true)
 
@@ -42,7 +42,7 @@ The transformation chain corresponding to this calculation is:
 
 It may look like this does nothing, but keep in mind that each bone's transformation changes every frame, and the inverse bind pose matrix does not.
 
-Finally, we need to apply these transformations to the mesh vertices and normals. In unity each vertex can be associated with a maximum of four bones. The provided `weights` array contains the four bone index and weight values for each vertex. To calculate the contribution to a vertex position from its first bone the following expression can be used:
+Finally, we need to apply these transformations to the mesh vertices and normals. In Unity, each vertex can be associated with a maximum of four bones. The provided `weights` array contains the four bone index and weight values for each vertex. To calculate the contribution to a vertex position from its first bone the following expression can be used:
 
     weights [i].weight0 * boneMatrices [weights [i].boneIndex0].MultiplyPoint (baseVerts [i])
 

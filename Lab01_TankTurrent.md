@@ -2,7 +2,7 @@
 The following things are expected from the students before coming into the lab.
 * [Mandatory] Complete the Lab 0.
 * [Advised] Read this material before coming into lab.
-* [Grading] Remember that if you don't complete the work by the end of lab session, you need to complete it before the next lab session starts!
+* [Grading] Remember that if you don't complete the work by the end of lab session, you need to complete it within two weeks!
 
 # Hierarchy Window / Scene Graph
 In the previous lab, you got some hands-on experience with Unity Software. In that lab, we mentioned about various types of layouts (Window -> Layouts -> ...), the recommended practices for organising your projects in the Unity, Scene Hierarchy, Inspector, MonoDevelop, writing and debugging C# code. The hierarchy view essentially functions as a Scene Graph.

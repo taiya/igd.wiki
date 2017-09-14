@@ -26,17 +26,16 @@ The following sites will help you to acquire the assets that you might be using 
 #### The core tasks are as follows:
 Task | Percent Value
 --- | ---
-Implement player character movement and jumping (using Unity physics) | 25%
+Implement player character movement and jumping (**Not** using Unity physics) | 35%
 Create "rolling" level hazards with character collision effects | 15%
 Create win and (soft) lose conditions (Game Win, Game Over, and Player Lives) | 15%
 Create a main menu (with options New Game, About, and High Score) | 15%
 --- | ---
-Total | 70%
+Total | 80%
 
-#### The last 30% of your grade will come from any combination of the below:
+#### The last 20% of your grade will come from any combination of the below:
 Task | Percent Value
 --- | ---
-(Recommended) Implement your own Physics (not using Unity's built-in) | 10%
 (Recommended) Implement your own Collisions (not using Unity's built-in) | 10%
 (Easy) Implement some kind of scoring system with in-game UI | 10%
 (Easy) Add additional moving hazards which behave differently than rolling ones | 10%

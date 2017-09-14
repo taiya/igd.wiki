@@ -175,10 +175,8 @@ DO NOTE that any changes made while a game is in play mode will be lost and reve
 
 The final output of this lab session can be viewed in the following [demo video](https://github.com/ataiya/igd/blob/master/demos/Lab00_demo.mov).
 
-Scan the API documentation for the [Transform class](https://docs.unity3d.com/ScriptReference/Transform.html)
-
 # Further Material
-- Scan the API documentation for the [Transform class](https://docs.unity3d.com/ScriptReference/Transform.html)
+- [Transform class API](https://docs.unity3d.com/ScriptReference/Transform.html)
 - [Unity's official learning portal](https://unity3d.com/learn)
 
 # Saving the project into your workspace

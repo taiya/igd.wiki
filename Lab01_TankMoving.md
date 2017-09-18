@@ -3,7 +3,7 @@
 In this lab, you will:
 - familiarize yourself with the basic UI of Unity
 - learn how to create a Unity project
-- learn about GameObjects, game assets, Sprites
+- learn about GameObjects, Components, Sprites
 - implement your first C# script to animate an object
 
 ## Creating a New Project

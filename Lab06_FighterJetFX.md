@@ -1,8 +1,8 @@
 # Introduction
 
-![](https://github.com/ataiya/igd/blob/master/assets/lab05_screenshot.png?raw=true)
+![](https://github.com/ataiya/igd/blob/master/assets/lab06_screenshot.png?raw=true)
 
-In this lab you will use the provided skeleton project in lab05_FighterJetFX. The objective of this lab is to add particle and sound effects to an existing project. The provided scene has a fighter jet which can be controlled using the WASD keys which will respawn upon being crashed into the ground.
+In this lab you will use the provided skeleton project in lab06_FighterJetFX. The objective of this lab is to add particle and sound effects to an existing project. The provided scene has a fighter jet which can be controlled using the WASD keys which will respawn upon being crashed into the ground.
 
 Your task is to add the following effects:
 

@@ -1,6 +1,6 @@
 # Downloading the Lab Project
 
-For this lab, you will be working on a pre-built starter material. Please download/clone this repository onto the lab machine and navigate to `lab02_GravityGolf_Start` folder and open it in Unity.
+For this lab, you will be working on a pre-built starter material. Please download/clone this repository onto the lab machine and navigate to `lab03_GravityGolf_Start` folder and open it in Unity.
 
 For Clone/Download:
 * Method 1: You can press the green button `Clone or Download` and press `Download as Zip` in the dropdown menu on the repository's main page. It will download in the `Downloads` folder in your lab machine. (or)

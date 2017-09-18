@@ -100,7 +100,29 @@ This will print a string in the console when the object is initialized. If you s
 
 ## Adding Movement
 
-We want our tank to move forward and backward, and to be able to turn left and right.
+We want our tank to move forward and backward, and to be able to turn left and right. Replace the Update() function with this code:
+
+```
+void Update() {
+	if (Input.GetKey(KeyCode.W))
+	{
+		gameObject.transform.position += gameObject.transform.up * 0.01f;
+	}
+}
+```
+
+Input.GetKey() allows you to check if a key is being pressed down. In Unity, every MonoBehaviour component will have references to many other classes and access to a slew of functions. To make our tank go forward, we use the gameObject field, which will contain a reference to the GameObject our script component will be attached to. Every GameObject has a Transform component which dictates its position/rotation/scale in the scene. This will make our gameobject's position update every frame along the gameObject's local "up" vector, multiplied by a constant.
+
+Back in Unity, select the tank object, attach the script to it by drag-and-dropping it in the Inspector window.
+Start the game. The tank should now move by pressing W.
+
+## Turning and going backward
+
+Now that you have understood how to move an object forward, you can easily do the same thing by adding similar code for going backward (S key). In order to rotate the tank (with A and D), use this code:
+
+```
+gameObject.transform.Rotate(0f, 0f, 1.0f);
+```
 
 Start by declaring 3 public fields inside our new TankMovement class:
 
@@ -115,10 +137,6 @@ public class TankMovement : MonoBehaviour {
 }
 ```
 
-For now we don't need to give them any value, but we'll get to that in a little bit.
-
-Inside the Update() function we want to only execute certain actions when the keys are being held down. The simple way to do this in Unity is using the Input class like so:
-
 ```
 void Update() {
 	if (Input.GetKey(KeyCode.W))
@@ -129,17 +147,13 @@ void Update() {
 }
 ```
 
-Now the code we place inside these blocks will execute during the frames where we're holding down the relevant input.
 
-In Unity, every MonoBehaviour component will have references to many other classes and access to a slew of functions. To make our tank go forward, we're going to use the gameObject field, which will contain a reference to the GameObject our component becomes attached to.
-
-Every GameObject is guaranteed to have a Transform component which dictates its position/rotation/scale in the scene. So we'll implement movement inside our W input block like so:
 
 ```
 gameObject.transform.position += gameObject.transform.up * forwardMovement;
 ```
 
-This will make our gameobject's position update every frame along the gameObject's local "up" vector, multiplied by our forwardMovement speed value.
+
 
 However, something is still missing. What if our game ran at 60 frames per second or 120? At 120 fps, our update code would execute twice as much and the object would move twice as far in the same amount of time. To decouple our movement code from the game's frame-rate, we have to multiply our value by a deltaTime: the amount of time that passes between frames.
 
@@ -169,7 +183,7 @@ To turn the other direction we do the same, but make the z value passed in negat
 
 Once we're done writing our script, we can save it and return to the Unity editor.
 
-Select our tank sprite game object, and click-and-drag our TankMovement script onto the empty space in our game object's inspector view, next to where it says "Add Component". (Optional: alternatively you can click "Add Component" and either type in your script's name or click: Scripts > TankMovement)
+, next to where it says "Add Component". (Optional: alternatively you can click "Add Component" and either type in your script's name or click: Scripts > TankMovement)
 
 Once our script is added you will see that it has some fields which we can set! This is a super easy way of using the same script on lots of objects but giving them different parameters. By changing the values of forwardMovement, backwardMovement, and turnRate on this object, you are ONLY changing them for this one object.
 

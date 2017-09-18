@@ -1,6 +1,6 @@
 # Introduction
 
-In this lab you will use the provided skeleton project in lab06_MultiplayerTanks. Your objective is to add multiplayer capability to tank game from lab04. Specifically, you will implement the client side functionality, and connect your client to a server running in the lab.
+In this lab you will use the provided skeleton project in lab07_MultiplayerTanks. Your objective is to add multiplayer capability to tank game from lab05. Specifically, you will implement the client side functionality, and connect your client to a server running in the lab.
 
 ## Notes
 

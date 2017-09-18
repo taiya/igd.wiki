@@ -1,6 +1,6 @@
 # Pre-Lab work:
 The following things are expected from the students before coming into the lab.
-* [Mandatory] Complete the Lab 0.
+* [Mandatory] Complete the Lab 1.
 * [Advised] Read this material before coming into lab.
 * [Grading] Remember that if you don't complete the work by the end of lab session, you need to complete it within two weeks!
 
@@ -16,7 +16,7 @@ In Unity, every GameObject possess a world-space position and a local-space posi
 # Using a Parent-Child Relationship
 The very simple analogy for parent-child relationship is to make an object stick to another object as it moves around. In our case, we're going to use this relationship to fix the TankTurrent to the TankBody.
 
-You can use the work you completed in Lab00 as a starting material for Lab01. 
+You can use the work you completed in Lab01 as a starting material for Lab02. 
 * Remove the Player gameObject that you created in the previous lab.
 * Download the following sprites {TankBody.png, TankTurrent.png} and import them into Unity.
 
@@ -81,6 +81,6 @@ In this section, let us tinker with the UI part of the games.
 * Now go to Text component and do some of the following changes: Text (Bullets: 0), Font Style (Bold), Font Size (25), Alignment (Centre, Centre), Horizontal Overflow (Overflow), Vertical Overflow (Overflow), Color (White). You are encouraged to play with those settings and for details you can read Unity's documentation.
 * **Changing UI Text through script**: For this part, you need to edit the code in the `TankTurrent.cs`. Add an integer for bullet count which will increment by one upon firing a bullet. Add a variable referring to the gameObject Text. In the Update() function, add a line of code that will refresh the text in the UI's Text object for every frame. 
 
-**Demo**: The demo for the following lab can be seen in the following [link](https://github.com/ataiya/igd/blob/master/demos/Lab01_demo.mov).
+**Demo**: The demo for the following lab can be seen in the following [link](https://github.com/ataiya/igd/blob/master/demos/Lab02_demo.mov).
 
 Happy Gaming!!! 💯 

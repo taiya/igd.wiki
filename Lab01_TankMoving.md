@@ -8,25 +8,29 @@ Once you have clicked "Create Project", you should be presented with the Unity e
 
 # Navigating the Editor
 
-## The Scene/Game View
+## The Hierarchy window
 
-In the middle of the screen should be your main 2D scene viewport. You can pan around it using middle mouse button, right mouse button, or alt+left mouse button. You can zoom in and out on your scene by scrolling the middle mouse wheel or by holding alt+right mouse button and dragging. I suggest experimenting with these briefly.
+![The hierarchy window](https://docs.unity3d.com/uploads/Main/Hierarchy.png)
 
-In the top left of our middle view are two important tabs: the scene tab and the game tab. If you click the scene tab you will be presented with a blank blue screen. This is what your game looks like at the moment and what your main camera is seeing. The main camera you saw earlier in the scene view—it's the white box with a camera icon in the middle. Left click on it now.
+The left-most panel of the editor is called the hierarchy window. It contains a list of every GameObject in the current Scene. You can select them from there. In 2D, the default hierarchy contains only "Main Camera". If you ever lose track of where an object is, select it and press the F key to center your scene view on it.
+
+## The Scene View
+
+![](https://docs.unity3d.com/uploads/Main/SceneViewCallout.png)
+
+In the middle of the screen should be your main 2D scene viewport. You can pan around it using middle mouse button, right mouse button, or alt+left mouse button. You can zoom in and out on your scene by scrolling the middle mouse wheel or by holding alt+right mouse button and dragging. Experiment with these briefly.
+
+In the top left of our middle view are two important tabs: the "Scene" and the "Game" tabs. If you click the Game tab you will be presented with a blank blue screen. This is what your game looks like at the moment and what your main camera is seeing. The main camera you saw earlier in the scene view: it's the white box with a camera icon in the middle. Left click on it now.
 
 In the bottom right of the scene view you'll see a preview window with the blue screen we saw earlier.
 
-## The Inspector
+## The Inspector window
 
-To the right is the inspector. The inspector lists all the components associated with the currently selected object. You can see the camera currently has 5 components. The inspector is where you'll be adjusting the values and parameters of objects within your scene.
+To the right is the inspector window. It lists all the components associated with the currently selected object. You can see the camera currently has 5 components. The inspector is where you'll be adjusting the values and parameters of objects within your scene.
 
 If you moved the camera object around at all earlier, make sure you set the value of Transform > Position back to (0,0,-10). You can also move objects using the editor gizmos, which you can bring up by selecting an object and pressing W (for position), E (for rotation), or R (for scaling).
 
-## The Scene Hierarchy
-
-In the left-most panel of the editor, you'll see a big blank empty space which shows we have "Main Camera" selected. Every single object in the scene will be listed here, in case you ever lose track of any of them. If you ever lose track of where an object is, select it and press the F key to center your scene view on it.
-
-## Project/Console
+## Project/Console window
 
 Lastly, below our scene/game viewport is the project folder view and the debug console. At the moment both are empty, but we'll be getting to them later.
 

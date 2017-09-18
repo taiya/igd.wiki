@@ -2,8 +2,9 @@
 
 In this lab, you will:
 - familiarize yourself with the basic UI of Unity
-- learn how to create a project
-- learn about GameObjects, how to import assets,
+- learn how to create a Unity project
+- learn about GameObjects, game assets, Sprites
+- implement your first C# script to animate an object
 
 # Creating a New Project
 
@@ -27,9 +28,7 @@ The left-most panel of the editor is called the hierarchy window. It contains a 
 
 In the middle of the screen should be your main 2D scene viewport. You can pan around it using middle mouse button, right mouse button, or alt+left mouse button. You can zoom in and out on your scene by scrolling the middle mouse wheel or by holding alt+right mouse button and dragging. Experiment with these briefly.
 
-In the top left of our middle view are two important tabs: the "Scene" and the "Game" tabs. If you click the Game tab you will be presented with a blank blue screen. This is what your game looks like at the moment and what your main camera is seeing. The main camera you saw earlier in the scene view: it's the white box with a camera icon in the middle. Left click on it now.
-
-In the bottom right of the scene view you'll see a preview window with the blue screen we saw earlier.
+In the top left of our middle view are two important tabs: the "Scene" and the "Game" tabs. If you click the Game tab you will be presented with a blank blue screen. This is what your game looks like at the moment and what your main camera is seeing. The main camera you saw earlier in the scene view: it's the white box with a camera icon in the middle. Left click on it now. In the bottom right of the scene view you'll see a preview window with the blue screen we saw earlier.
 
 ## The Inspector window
 
@@ -65,15 +64,20 @@ Now that the sprite is imported, select your sprite object "Tank" using the hier
 
 # Saving the Scene
 
-Now that we've changed our scene, we should save. Click File > Save and name your scene "main". Unity allows you to save multiple scenes and name them whatever you want. In simple cases, a Unity game will have one scene per game level. Today's lab only requires our current scene, so simply save that for now.
+Now that we've changed our scene, we should save. Click File > Save and name your scene "main". Unity allows you to save multiple scenes and name them whatever you want. In simple cases, a Unity game will have one scene per game level. Today's lab only requires our current scene, so simply save that for now. Once the scene is saved, you should be able to find it in the Assets viewer.
 
-Once the scene is saved, you should be able to find it in the project file viewer. Press Ctrl+S or use File > Save Scene to save it again when you make future changes.
+# Playing
+
+You can test the game by clicking on the Play button above the Scene window. You should see your tank on a blue background. Note that any changes made while a game is in play mode will be lost and reverted once play mode ends. Remember to stop the game before making changes to your scene.
+
+If the tank is takes too much space, you can resize it by selecting it and adjusting its scale in the Inspector, or changing the size of the camera.
 
 # Writing a Script
 
-Now that we have our sprite, we want to program it. Right click a blank space in the project file viewer and go Create > C# Script. Name the script "TankMovement" and hit enter to finalize it. Now that it's created, double click it to open visual studio (or MonoDevelop in Mac).
+Because we want to drive our tank on the battlefield, we need to add a script to control it with the keyboard.
+Right click in the Assets window and do Create > C# Script. Name the script "TankMovement". Now that it's created, double click it to open visual studio (or MonoDevelop in Mac).
 
-Once visual studio (or MonoDevelop in Mac) finishes opening for the first time, you'll be presented with Unity's basic script template.
+Once your IDE opens, you'll be presented with Unity's basic script template.
 
 There's three things to note here:
 - The TankMovement class you have created is inheriting from a class called MonoBehaviour
@@ -84,11 +88,21 @@ MonoBehaviour is the base class of every GameObject component Unity has. It's a 
 
 Start() and Update() are both events that MonoBehaviour classes have access to. Start() will run the code inside its function at the game's start. Update() will run the code inside its function once every single frame. (Optional: For an exhaustive list of every event and its execution order, see [this Unity manual page.](https://docs.unity3d.com/Manual/ExecutionOrder.html))
 
+A important thing to learn is how to log things in the console. To do so, put the following code into our start function:
+
+```
+void Start () {
+Debug.Log("Ready to roll out!");
+}
+```
+
+This will print a string in the console when the object is initialized. If you start the game, you should see it in the console window.
+
 ## Adding Movement
 
 We want our tank to move forward and backward, and to be able to turn left and right.
 
-Start by decalaring 3 public fields inside our new TankMovement class:
+Start by declaring 3 public fields inside our new TankMovement class:
 
 ```
 public float forwardMovement;
@@ -148,13 +162,7 @@ transform.Rotate(0f, 0f, turnRate * Time.deltaTime);
 
 To turn the other direction we do the same, but make the z value passed in negative.
 
-One last important thing before we return to the editor is learning how to log things in the console! To do so, type the following code into our start function:
 
-```
-Debug.Log("Ready to roll out!");
-```
-
-This will log a string in the console when this code executes.
 
 ## Assigning Fields via the Inspector
 
@@ -165,20 +173,6 @@ Select our tank sprite game object, and click-and-drag our TankMovement script o
 Once our script is added you will see that it has some fields which we can set! This is a super easy way of using the same script on lots of objects but giving them different parameters. By changing the values of forwardMovement, backwardMovement, and turnRate on this object, you are ONLY changing them for this one object.
 
 With our movement script written, let's move on to the dramatic finale...
-
-# Playing the Game
-
-Click the big play button up at the top.
-
-The pause button (as you may have guessed) pauses the game.
-
-Hitting play a second time ends the game.
-
-You can switch to scene view while the game is playing. This can be extremely useful when the camera's viewpoint just isn't good enough, or if you want to select something to change its parameters mid-play.
-
-If you go to the console view, you should see it debug logged our debug log statement.
-
-DO NOTE that any changes made while a game is in play mode will be lost and reverted once play mode ends. Remember to stop the game before making changes to your scene.
 
 The final output of this lab session can be viewed in the following [demo video](https://github.com/ataiya/igd/blob/master/demos/Lab01_demo.mov).
 

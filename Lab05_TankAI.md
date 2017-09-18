@@ -1,6 +1,6 @@
 # Introduction
 
-In this lab you will use the provided skeleton project in lab04_TankAI. The objective of this lab is to implement a simple Finite State Machine AI which is part of what you will need to do for homework 2. Also, you will see how to implement basic sound effects. When you start the game you should have a tank which is controllable with WASD keys and the mouse. We will be adding behavior to the other tanks in the scene that makes them behave "intelligently".
+In this lab you will use the provided skeleton project in lab05_TankAI. The objective of this lab is to implement a simple Finite State Machine AI which is part of what you will need to do for homework 2. Also, you will see how to implement basic sound effects. When you start the game you should have a tank which is controllable with WASD keys and the mouse. We will be adding behavior to the other tanks in the scene that makes them behave "intelligently".
 
 # Finite State Machine
 

@@ -1,6 +1,6 @@
 # Introduction
 
-In this lab you will use the provided skeleton project in lab08_RunningMan. Your objective is to add a simple animated controllable character to the scene, using both the built-in Unity skinned meshes and a custom implementation.
+In this lab you will use the provided skeleton project in lab09_RunningMan. Your objective is to add a simple animated controllable character to the scene, using both the built-in Unity skinned meshes and a custom implementation.
 
 **Note**: You do not need to add any code outside of the marked TODO sections to complete the lab.
 

@@ -6,6 +6,8 @@ In this lab, you will:
 - learn about GameObjects, Components, Sprites
 - implement your first C# script to animate an object
 
+The final output of this lab session can be viewed in the following [demo video](https://github.com/ataiya/igd/blob/master/demos/Lab01_demo.mov).
+
 ## Creating a New Project
 
 To create a new project in Unity, simply launch the program. At first you should be presented with a list of recent projects. In the top right there will be a NEW button which you should click on now.

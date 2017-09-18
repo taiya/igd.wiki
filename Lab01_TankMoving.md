@@ -92,7 +92,7 @@ A important thing to learn is how to log things in the console. To do so, put th
 
 ```
 void Start () {
-Debug.Log("Ready to roll out!");
+	Debug.Log("Ready to roll out!");
 }
 ```
 
@@ -105,9 +105,14 @@ We want our tank to move forward and backward, and to be able to turn left and r
 Start by declaring 3 public fields inside our new TankMovement class:
 
 ```
+public class TankMovement : MonoBehaviour {
+
 public float forwardMovement;
 public float backwardMovement;
 public float turnRate;
+
+...
+}
 ```
 
 For now we don't need to give them any value, but we'll get to that in a little bit.

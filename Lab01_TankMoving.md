@@ -1,4 +1,4 @@
-https://github.com/ataiya/igd/blob/master/assets/lab1.gif?raw=true
+![](https://github.com/ataiya/igd/blob/master/assets/lab1.gif?raw=true)
 
 ## Goals
 

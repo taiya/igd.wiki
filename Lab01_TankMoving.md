@@ -107,11 +107,11 @@ Start by declaring 3 public fields inside our new TankMovement class:
 ```
 public class TankMovement : MonoBehaviour {
 
-public float forwardMovement;
-public float backwardMovement;
-public float turnRate;
+	public float forwardMovement;
+	public float backwardMovement;
+	public float turnRate;
 
-...
+	...
 }
 ```
 
@@ -125,11 +125,7 @@ void Update() {
 	{
 
 	}
-	if (Input.GetKey(KeyCode.S))
-	{
-
-	}
-	//and the same for A and D
+	// and the same for S, A, and D
 }
 ```
 

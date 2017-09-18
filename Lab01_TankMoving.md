@@ -166,7 +166,7 @@ transform.up is a unit vector of length 1, Time.deltaTime is the amount of secon
 
 ## Extra
 
-IF you complete this lab with time to spare, try figuring out how to use the below sprite as a tiled background for your tank.
+Tanks are more efficient on the ground. If you complete this lab with time to spare, try figuring out how to use the below sprite as a tiled background for your game.
 
 ![Background Sprite](https://github.com/ataiya/igd/blob/master/assets/Dirt.png)
 

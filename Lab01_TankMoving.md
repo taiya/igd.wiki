@@ -43,7 +43,7 @@ If you moved the camera object around at all earlier, make sure you set the valu
 
 ![](https://docs.unity3d.com/uploads/Main/ProjectWindowCallout.png)
 
-Lastly, below our scene/game viewport is the assets folder view and the debug console. At the moment both are empty, but we'll be getting to them later.
+Lastly, below our scene/game viewport is the project's Assets folder view and the debug console. At the moment both are empty, but we'll use them later.
 
 # Adding an Object to the Scene
 

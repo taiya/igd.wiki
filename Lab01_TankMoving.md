@@ -47,9 +47,9 @@ Lastly, below our scene/game viewport is the project's Assets folder view and th
 
 # Adding an Object to the Scene
 
-At the top of Unity, click GameObject > 2D Object > Sprite to create a new sprite object in our current scene. If you look at the scene hierachy, you'll see our new object has been created, and selecting it shows its components.
+At the top of Unity, click GameObject > 2D Object > Sprite to create a new sprite object in our current scene. If you look at the scene hierachy, you'll see our new object has been created, and selecting it shows its components. Rename the newly created object to "Tank".
 
-Currently our sprite has no visual component, and so the sprite object isn't visible in our scene view. If you look at Sprite Renderer > Sprite in ourly newly created object's components, you'll see that the field has a value "None (Sprite)"
+Currently our sprite has no visual component, and so the sprite object isn't visible in our scene view. In the Inspector, if you look at Sprite Renderer > Sprite in ourly newly created object's components, you'll see that the field has a value "None (Sprite)"
 
 To give our desired appearance, we have to import an image for it to use.
 
@@ -61,11 +61,11 @@ To import a sprite to Unity, you have to import it into your project's Assets fo
 
 After importing the sprite, click on it in the Unity editor in the project assets folder view. You'll see to the right that the inspector shows its import settings. Right now the texture type should be "Sprite (2D and UI)" and we shouldn't have to change anything. Just something important to note for future use.
 
-Now that the sprite is imported, select your sprite object by clicking on "New Sprite" in your scene hierarchy. Drag and drop the image from the file view area over to the box where it says "None (Sprite)". Doing this will assign the field's value to the drag-and-dropped image.
+Now that the sprite is imported, select your sprite object "Tank" using the hierarchy. Drag and drop the image from the Assets window over to the box where it says "None (Sprite)". Doing this will assign the field's value to the drag-and-dropped image.
 
 # Saving the Scene
 
-Now that we've changed our scene, we should save. Click File > Save Scene As... and name your scene "main". Unity allows you to save multiple scenes and name them whatever you want. In simple cases, a Unity game will have one scene per game level. Today's lab only requires our current scene, so simply save that for now.
+Now that we've changed our scene, we should save. Click File > Save and name your scene "main". Unity allows you to save multiple scenes and name them whatever you want. In simple cases, a Unity game will have one scene per game level. Today's lab only requires our current scene, so simply save that for now.
 
 Once the scene is saved, you should be able to find it in the project file viewer. Press Ctrl+S or use File > Save Scene to save it again when you make future changes.
 

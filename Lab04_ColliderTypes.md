@@ -1,6 +1,6 @@
 #Introduction
 
-In this lab you will use the provided skeleton project in lab03_ColliderTypes. When you first run the game you should see an object counter, fps counter, and instructions. Note that when you spawn objects with the mouse they will not yet interact with each other or the floor.
+In this lab you will use the provided skeleton project in lab04_ColliderTypes. When you first run the game you should see an object counter, fps counter, and instructions. Note that when you spawn objects with the mouse they will not yet interact with each other or the floor.
 
 #Adding Colliders
 

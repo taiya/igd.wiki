@@ -1,3 +1,5 @@
+https://github.com/ataiya/igd/blob/master/assets/lab1.gif?raw=true
+
 ## Goals
 
 In this lab, you will:

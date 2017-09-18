@@ -1,3 +1,10 @@
+## Goals
+
+In this lab, you will:
+- familiarize yourself with the basic UI of Unity
+- learn how to create a project
+- learn about GameObjects, how to import assets,
+
 # Creating a New Project
 
 To create a new project in Unity, simply launch the program. At first you should be presented with a list of recent projects. In the top right there will be a NEW button which you should click on now.

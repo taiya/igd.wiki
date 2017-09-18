@@ -173,7 +173,7 @@ If you go to the console view, you should see it debug logged our debug log stat
 
 DO NOTE that any changes made while a game is in play mode will be lost and reverted once play mode ends. Remember to stop the game before making changes to your scene.
 
-The final output of this lab session can be viewed in the following [demo video](https://github.com/ataiya/igd/blob/master/demos/Lab00_demo.mov).
+The final output of this lab session can be viewed in the following [demo video](https://github.com/ataiya/igd/blob/master/demos/Lab01_demo.mov).
 
 # Further Material
 - [Transform class API](https://docs.unity3d.com/ScriptReference/Transform.html)

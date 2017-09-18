@@ -65,11 +65,7 @@ After importing a sprite, click on it in the Unity editor in the project assets 
 
 Now that the sprite is imported, select your sprite object by clicking on "New Sprite" in your scene hierarchy. Drag and drop the image from the file view area over to the box where it says "None (Sprite)". Doing this will assign the field's value to the drag-and-dropped image.
 
-Repeat this process to add the second sprite below which will serve as our background. (Optional: you may want to rename your scene objects using the inspector.)
 
-IF you complete this lab with time to spare, try figuring out how to use the below sprite as a tiled background for your tank.
-
-![Background Sprite](https://github.com/ataiya/igd/blob/master/assets/Dirt.png)
 
 # Saving the Scene
 
@@ -189,6 +185,14 @@ If you go to the console view, you should see it debug logged our debug log stat
 DO NOTE that any changes made while a game is in play mode will be lost and reverted once play mode ends. Remember to stop the game before making changes to your scene.
 
 The final output of this lab session can be viewed in the following [demo video](https://github.com/ataiya/igd/blob/master/demos/Lab01_demo.mov).
+
+Repeat this process to add the second sprite below which will serve as our background. (Optional: you may want to rename your scene objects using the inspector.)
+
+# Extra
+
+IF you complete this lab with time to spare, try figuring out how to use the below sprite as a tiled background for your tank.
+
+![Background Sprite](https://github.com/ataiya/igd/blob/master/assets/Dirt.png)
 
 # Further Material
 - [Transform class API](https://docs.unity3d.com/ScriptReference/Transform.html)

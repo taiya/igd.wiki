@@ -6,7 +6,7 @@ In this lab, you will:
 - learn about GameObjects, game assets, Sprites
 - implement your first C# script to animate an object
 
-# Creating a New Project
+## Creating a New Project
 
 To create a new project in Unity, simply launch the program. At first you should be presented with a list of recent projects. In the top right there will be a NEW button which you should click on now.
 
@@ -14,15 +14,15 @@ Clicking the new button takes you to the project creation screen. Give your proj
 
 Once you have clicked "Create Project", you should be presented with the Unity editor.
 
-# Navigating the Editor
+## Navigating the Editor
 
-## The Hierarchy window
+### The Hierarchy window
 
 ![The hierarchy window](https://docs.unity3d.com/uploads/Main/Hierarchy.png)
 
 The left-most panel of the editor is called the hierarchy window. It contains a list of every GameObject in the current Scene. You can select them from there. In 2D, the default hierarchy contains only "Main Camera". If you ever lose track of where an object is, select it and press the F key to center your scene view on it.
 
-## The Scene View
+### The Scene View
 
 ![](https://docs.unity3d.com/uploads/Main/SceneViewCallout.png)
 
@@ -30,7 +30,7 @@ In the middle of the screen should be your main 2D scene viewport. You can pan a
 
 In the top left of our middle view are two important tabs: the "Scene" and the "Game" tabs. If you click the Game tab you will be presented with a blank blue screen. This is what your game looks like at the moment and what your main camera is seeing. The main camera you saw earlier in the scene view: it's the white box with a camera icon in the middle. Left click on it now. In the bottom right of the scene view you'll see a preview window with the blue screen we saw earlier.
 
-## The Inspector window
+### The Inspector window
 
 ![](https://docs.unity3d.com/uploads/Main/InspectorWindowCallout.png)
 
@@ -38,13 +38,13 @@ To the right is the inspector window. It lists all the components associated wit
 
 If you moved the camera object around at all earlier, make sure you set the value of Transform > Position back to (0,0,-10). You can also move objects using the editor gizmos, which you can bring up by selecting an object and pressing W (for position), E (for rotation), or R (for scaling).
 
-## Project/Console window
+### Project/Console window
 
 ![](https://docs.unity3d.com/uploads/Main/ProjectWindowCallout.png)
 
 Lastly, below our scene/game viewport is the project's Assets folder view and the debug console. At the moment both are empty, but we'll use them later.
 
-# Adding an Object to the Scene
+## Adding an Object to the Scene
 
 At the top of Unity, click GameObject > 2D Object > Sprite to create a new sprite object in our current scene. If you look at the scene hierachy, you'll see our new object has been created, and selecting it shows its components. Rename the newly created object to "Tank".
 
@@ -62,17 +62,17 @@ After importing the sprite, click on it in the Unity editor in the project asset
 
 Now that the sprite is imported, select your sprite object "Tank" using the hierarchy. Drag and drop the image from the Assets window over to the box where it says "None (Sprite)". Doing this will assign the field's value to the drag-and-dropped image.
 
-# Saving the Scene
+## Saving the Scene
 
 Now that we've changed our scene, we should save. Click File > Save and name your scene "main". Unity allows you to save multiple scenes and name them whatever you want. In simple cases, a Unity game will have one scene per game level. Today's lab only requires our current scene, so simply save that for now. Once the scene is saved, you should be able to find it in the Assets viewer.
 
-# Playing
+## Playing the game
 
 You can test the game by clicking on the Play button above the Scene window. You should see your tank on a blue background. Note that any changes made while a game is in play mode will be lost and reverted once play mode ends. Remember to stop the game before making changes to your scene.
 
 If the tank is takes too much space, you can resize it by selecting it and adjusting its scale in the Inspector, or changing the size of the camera.
 
-# Writing a Script
+## Writing a Script
 
 Because we want to drive our tank on the battlefield, we need to add a script to control it with the keyboard.
 Right click in the Assets window and do Create > C# Script. Name the script "TankMovement". Now that it's created, double click it to open visual studio (or MonoDevelop in Mac).
@@ -116,13 +116,21 @@ Input.GetKey() allows you to check if a key is being pressed down. In Unity, eve
 Back in Unity, select the tank object, attach the script to it by drag-and-dropping it in the Inspector window.
 Start the game. The tank should now move by pressing W.
 
-## Turning and going backward
+## Turning
 
 Now that you have understood how to move an object forward, you can easily do the same thing by adding similar code for going backward (S key). In order to rotate the tank (with A and D), use this code:
 
 ```
 gameObject.transform.Rotate(0f, 0f, 1.0f);
 ```
+
+The Transform component we just used also has a Rotate() method. We'll be using it by passing it 3 floats: an x, y, and z rotation. These are called [Euler angles](https://en.wikipedia.org/wiki/Euler_angles). The rotation we want to use is the z one.
+
+Try your game. The tank is now able to move anywhere! But maybe it is going too slow? Or too fast?
+
+## Setting object fields via the Inspector
+
+In order to adjust the speed of our tank, we could tune the constants that we use in our code but there is a more convenient way to do it than to go back and forth between Unity and the IDE.
 
 Start by declaring 3 public fields inside our new TankMovement class:
 
@@ -137,74 +145,37 @@ public class TankMovement : MonoBehaviour {
 }
 ```
 
-```
-void Update() {
-	if (Input.GetKey(KeyCode.W))
-	{
-
-	}
-	// and the same for S, A, and D
-}
-```
-
-
+These variables are accessible directly from the Unity UI! In the Inspector, go to your script component and you should see it. This is a super easy way of using the same script on lots of objects but giving them different parameters. By changing the values of forwardMovement, backwardMovement, and turnRate on this object, you are ONLY changing them for this one object. Now let's replace our constants with these variables in our code.
 
 ```
-gameObject.transform.position += gameObject.transform.up * forwardMovement;
+gameObject.transform.position += gameObject.transform.up * forwardMovement; // Same thing for the other actions
 ```
 
+You can now easily tune the speed of our tank directly in the Unity window. But don't forget that values that are set while playing are only temporary.
 
+## Frame rate independence
 
-However, something is still missing. What if our game ran at 60 frames per second or 120? At 120 fps, our update code would execute twice as much and the object would move twice as far in the same amount of time. To decouple our movement code from the game's frame-rate, we have to multiply our value by a deltaTime: the amount of time that passes between frames.
+However, something is still missing. What if your values are tuned while your game runs at 60 frames per second and your friend plays it with a super computer that will run at 120 fps? At 120 fps, our update code would execute twice as often and the object would move twice as fast. To decouple our movement code from the game's frame-rate, we have to multiply our value by a deltaTime: the amount of time that passes between frames.
 
 ```
 gameObject.transform.position += gameObject.transform.up * forwardMovement * Time.deltaTime;
 ```
 
 Time.deltaTime is a public static variable Unity provides you with, so you can access from anywhere. You'll likely make heavy use of it, so it's worth remembering.
+transform.up is a unit vector of length 1, Time.deltaTime is the amount of seconds which have passed since last frame (as a floating-point decimal), so that means our tank will move at forwardMovement units per second.
 
-transform.up is a unit vector of length 1, Time.deltaTime is the amount of seconds which have passed since last frame (as a floating-point decimal), so that means our tank will move at forwardMovement units per second. Just something to keep in mind for when we finally give it a value.
-
-Repeat this process for downward movement, using the backwardMovement field we declared earlier.
-
-Now that our tank can (theoretically) move forward and backward, let's move on to turning—or more accurately: rotation.
-
-The Transform component we just used also has a Rotate() method. We'll be using it by passing it 3 floats: an x, y, and z rotation. These are called [Euler angles.](https://en.wikipedia.org/wiki/Euler_angles) The rotation we want to use is the z one. In order to turn turnRate degrees per second, we pass the Rotate() function the following:
-
-```
-transform.Rotate(0f, 0f, turnRate * Time.deltaTime);
-```
-
-To turn the other direction we do the same, but make the z value passed in negative.
-
-
-
-## Assigning Fields via the Inspector
-
-Once we're done writing our script, we can save it and return to the Unity editor.
-
-, next to where it says "Add Component". (Optional: alternatively you can click "Add Component" and either type in your script's name or click: Scripts > TankMovement)
-
-Once our script is added you will see that it has some fields which we can set! This is a super easy way of using the same script on lots of objects but giving them different parameters. By changing the values of forwardMovement, backwardMovement, and turnRate on this object, you are ONLY changing them for this one object.
-
-With our movement script written, let's move on to the dramatic finale...
-
-The final output of this lab session can be viewed in the following [demo video](https://github.com/ataiya/igd/blob/master/demos/Lab01_demo.mov).
-
-Repeat this process to add the second sprite below which will serve as our background. (Optional: you may want to rename your scene objects using the inspector.)
-
-# Extra
+## Extra
 
 IF you complete this lab with time to spare, try figuring out how to use the below sprite as a tiled background for your tank.
 
 ![Background Sprite](https://github.com/ataiya/igd/blob/master/assets/Dirt.png)
 
-# Further Material
+## Further Material
 - [Transform class API](https://docs.unity3d.com/ScriptReference/Transform.html)
 - [Unity's official learning portal](https://unity3d.com/learn)
 - [Unity interface overview](https://youtu.be/D7v2pjke5sc)
 
-# Saving the project into your workspace
+## Saving the project into your workspace
 In order to save your projects in your personal network mounted hdrive in OSX so that you can access them from any machine in the lab please follow the steps given below.
 * Open Terminal - `Cmd + Space` -> This will open `Spotlight Search` -> Type `Terminal` and press `return`.
 * Navigate to your workspace - Type `cd` and press `return` to ensure that you are in the `~/` directory -> Type `cd ../../Volumes/<your-username>/` and press `return` to enter into your workspace.

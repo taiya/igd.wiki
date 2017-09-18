@@ -162,7 +162,7 @@ gameObject.transform.position += gameObject.transform.up * forwardMovement * Tim
 ```
 
 Time.deltaTime is a public static variable Unity provides you with, so you can access from anywhere. You'll likely make heavy use of it, so it's worth remembering.
-transform.up is a unit vector of length 1, Time.deltaTime is the amount of seconds which have passed since last frame (as a floating-point decimal), so that means our tank will move at forwardMovement units per second.
+transform.up is a unit vector of length 1, Time.deltaTime is the amount of seconds which have passed since last frame (as a floating-point decimal), so that means our tank will move at forwardMovement units per second. You will probably have to tune your tank speed again.
 
 ## Extra
 

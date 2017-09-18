@@ -55,17 +55,13 @@ To give our desired appearance, we have to import an image for it to use.
 
 ## Importing a Sprite to Unity
 
-To import a sprite to Unity, all you have to do is take any supported image format and locate it in your project's Assets folder. Once you do, Unity should automatically update and recognize the newly imported image.
-
-For this lab, save and use the image below:
+To import a sprite to Unity, you have to import it into your project's Assets folder. You can do this by right-clicking on the Assets window, selecting "Import New Asset..." and finally selecting the image you want to import. For this lab, download and use the image below:
 
 ![Tank Sprite](https://github.com/ataiya/igd/blob/master/assets/Tank.png)
 
-After importing a sprite, click on it in the Unity editor in the project assets folder view. You'll see to the right that the inspector shows its import settings. Right now the texture type should be "Sprite (2D and UI)" and we shouldn't have to change anything. Just something important to note for future use.
+After importing the sprite, click on it in the Unity editor in the project assets folder view. You'll see to the right that the inspector shows its import settings. Right now the texture type should be "Sprite (2D and UI)" and we shouldn't have to change anything. Just something important to note for future use.
 
 Now that the sprite is imported, select your sprite object by clicking on "New Sprite" in your scene hierarchy. Drag and drop the image from the file view area over to the box where it says "None (Sprite)". Doing this will assign the field's value to the drag-and-dropped image.
-
-
 
 # Saving the Scene
 

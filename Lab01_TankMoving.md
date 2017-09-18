@@ -1,4 +1,4 @@
-![](https://github.com/ataiya/igd/blob/master/assets/lab1.gif?raw=true)
+![The final output of this lab session ](https://github.com/ataiya/igd/blob/master/assets/lab1.gif?raw=true)
 
 ## Goals
 
@@ -7,8 +7,6 @@ In this lab, you will:
 - learn how to create a Unity project
 - learn about GameObjects, Components, Sprites
 - implement your first C# script to animate an object
-
-The final output of this lab session can be viewed in the following [demo video](https://github.com/ataiya/igd/blob/master/demos/Lab01_demo.mov).
 
 ## Creating a New Project
 

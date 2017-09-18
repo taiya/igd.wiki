@@ -1,6 +1,6 @@
 # Introduction
 
-In this lab you will use the provided skeleton project in lab07_ShaderPainting. The provided project contains a simple painting application. The objective of the lab is to add three features: anti-aliasing to remove the jagged edge of the brush, a Gaussian blur brush, and an edge detection brush.
+In this lab you will use the provided skeleton project in lab08_ShaderPainting. The provided project contains a simple painting application. The objective of the lab is to add three features: anti-aliasing to remove the jagged edge of the brush, a Gaussian blur brush, and an edge detection brush.
 
 This lab will require you to edit Unity shader files. The shading language syntax is very similar to C and other languages based on it. Your edits will be to the part of the shader program called the fragment shader, which is invoked once for every pixel on the screen to determine that pixel's color. This setup allows us to easily compute the convolution of a function with an image by multiplying a matrix of precomputed values of the function (a kernel) with the pixels of the input image surrounding the output pixel as described [here](https://en.wikipedia.org/wiki/Kernel_%28image_processing%29).
 

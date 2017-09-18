@@ -26,6 +26,8 @@ In the bottom right of the scene view you'll see a preview window with the blue 
 
 ## The Inspector window
 
+![](https://docs.unity3d.com/uploads/Main/InspectorWindowCallout.png)
+
 To the right is the inspector window. It lists all the components associated with the currently selected object. You can see the camera currently has 5 components. The inspector is where you'll be adjusting the values and parameters of objects within your scene.
 
 If you moved the camera object around at all earlier, make sure you set the value of Transform > Position back to (0,0,-10). You can also move objects using the editor gizmos, which you can bring up by selecting an object and pressing W (for position), E (for rotation), or R (for scaling).

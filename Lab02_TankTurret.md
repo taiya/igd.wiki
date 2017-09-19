@@ -36,7 +36,7 @@ Unity allows you to save a gameObject and all of its children as a "prefab" asse
 
 You can create a prefab using the following steps:
 * Select the root of the gameObject you want to save (here, it is TankBody) and drag it to the asset view.
-* Your TankBody's name should become blue in the hierarchy view, showing that it's a saved prefab. 
+* Your TankBody's name should become dark blue in the hierarchy view, showing that it's a saved prefab. 
 * If you ever create a new scene, you can drag the prefab out from the asset view into the scene to create a new copy of it.
 
 **Note**: If you select your TankBody gameObject in the hierarchy you should see a thin bar at the top of the Inspector which has three buttons "Prefab: [Select] [Revert] [Apply]". Whenever you make changes to this gameObject, click "apply" and the prefab asset will update to any changes made on the cloned copy in your scene.

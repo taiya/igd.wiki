@@ -15,7 +15,7 @@ In Unity, every GameObject possess a world-space position and a local-space posi
 
 Use the work you completed in Lab01 as a starting material.
 * Remove the Tank gameObject that you created in the previous lab.
-* Download the following sprites {[TankBody.png](https://github.com/ataiya/igd/blob/master/assets/TankBody.png?raw=true), [TankTurret.png](https://github.com/ataiya/igd/blob/master/assets/TankTurret.png?raw=true)} and import them into Unity.
+* Download the following sprites {[TankBody.png](https://github.com/ataiya/igd/blob/master/assets/TankBody.png?raw=true), [TankTurret.png](https://github.com/ataiya/igd/blob/master/assets/TankTurret.png?raw=true)} (found in assets/) and import them into Unity.
 
 ![Tank Body]()
 

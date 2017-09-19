@@ -16,74 +16,63 @@ In Unity, every GameObject possess a world-space position and a local-space posi
 Use the work you completed in Lab01 as a starting material.
 * Remove the Tank gameObject that you created in the previous lab.
 * Download the following sprites {[TankBody.png](https://github.com/ataiya/igd/blob/master/assets/TankBody.png?raw=true), [TankTurret.png](https://github.com/ataiya/igd/blob/master/assets/TankTurret.png?raw=true)} (found in assets/) and import them into Unity.
-
-![Tank Body]()
-
-![Tank Turret](https://github.com/ataiya/igd/blob/master/assets/TankTurret.png)
-Create Empty Child in the editor twice. You should have two empty game objects (possessing nothing other than a transform) with one as a child to the other. Briefly try moving and rotating them to see how they behave.
-
-
-The very simple analogy for parent-child relationship is to make an object stick to another object as it moves around. In our case, we're going to use this relationship to fix the TankTurret to the TankBody.
-
-
-
-* Create the player gameObject with the TankBody sprite. Now make another gameObject using TankTurret sprite.
-* In the hierarchy view, drag and drop the TankTurret gameObject onto the TankBody gameObject to make it a child of TankBody. 
+* Create 2D sprites by drag-n-dropping them from the Assets window to the Hierarchy. Drop the turret object on the body object to make it its child. If the turret appears below the body, adjust its "Order in Layer" property in the Inspector.
+* Move the body object (press W). The turret should move as well.
+* Rotate the turret object (Press E). The body does not move but the center of rotation of the turret is off.
+* Fix the center of rotation by selecting the TankTurret Sprite in the Assets window and adjusting the pivot property in the Inspector window. You can click on Sprite Editor for an intuitive UI. Make sure the selected rotation mode is Pivot and not Center, above the Hierarchy window.
 * Integrate the C# script `TankMovement.cs` from previous lab to TankBody gameObject. Save the scene and test to make sure that everything is working fine.
-* Now create a new C# script called `TankTurret.cs`. In its update function we want to rotate the sprite using the Q and E keys using a public float swizzleSpeed. This will be more or less the same as the code we used to turn the tank with A and D, so refer back to the TankMovement class if you can't remember how it was done.
+* Now create a new C# script called `TankTurret.cs`. In its update function we want to rotate the sprite using the Q and E keys. This will be more or less the same as the code we used to turn the tank with A and D, so refer back to the TankMovement class if you can't remember how it was done.
 * Try pressing play. You should notice that the TankTurret turns with the TankBody when pressing A and D. When pressing Q and E only TankTurret rotates. Turning the TankBody and TankTurret at the same time will allow you to turn the TankTurret faster.
-**Note**: The TankTurret is not a symmetrical object to rotate it about its default pivot point (centre). Can you do some hack to rotate the TankTurret in a more realistic way. [Hint: Check `Pivot` option in the Sprite's Inspector.] 
 
 # Prefabs
 Unity allows you to save a gameObject and all of its children as a "prefab" asset. This will allow you to save an object and all its children in its current state in the asset view.
 
 You can create a prefab using the following steps:
 * Select the root of the gameObject you want to save (here, it is TankBody) and drag it to the asset view.
-* Your TankBody's name should become dark blue in the hierarchy view, showing that it's a saved prefab. 
-* If you ever create a new scene, you can drag the prefab out from the asset view into the scene to create a new copy of it.
+* The tank object's name is dark blue in the hierarchy view, showing that it's a saved prefab. 
+* Drag-n-drop the newly created prefab to the scene view to instantiate it.
 
-**Note**: If you select your TankBody gameObject in the hierarchy you should see a thin bar at the top of the Inspector which has three buttons "Prefab: [Select] [Revert] [Apply]". Whenever you make changes to this gameObject, click "apply" and the prefab asset will update to any changes made on the cloned copy in your scene.
+**Note**: If you select your tank gameObject in the hierarchy you should see Prefab at the top of the Inspector. Whenever you make changes to an instance of a prefab, you can propagate these changes all other instances by clicking on Apply.
 
-Besides saving your data, prefabs can also be used for creating the "prototype" objects that you can spawn clones during the game play.
+Prefabs can be used for creating the objects that appear in several instances, e.g. enemies in a classic game level.
 
 # Shooting Using Prefabs
-Now it is time to introduce some action in the game!
-* Download the following Bullet sprite and create a new gameObject with it.
-![Bullet Sprite](https://github.com/ataiya/igd/blob/master/assets/SPShot.png)
-* Save it as a prefab and delete the copy of it in the scene.
-* Now we have to spawn bullets in the scene based on the player's input which are not present in the scene initially.
-* Create a new C# script called `Bullet.cs`. Give it a `public float bulletSpeed` parameter and then in update add the following line:
+
+Now it is time to introduce some action in the game! We have to spawn bullets in the scene based on the player's input.
+
+* Create a new C# script called `BulletBehavior`. In the Update() function, add the following line:
 ```
-transform.position += transform.up * bulletSpeed * Time.deltaTime;
+transform.position += transform.up * 10.0f * Time.deltaTime;
 ```
+
 What is the above line of code doing? You're adding a value to transform.position, which is of type Vector3. This value is transform.up, a vector of length one which is the object's relative up direction (changes with object rotation). Then we scale that unit vector by bullet speed and account for deltaTime.
 
+* Use the sprite [SPShot.png](https://github.com/ataiya/igd/blob/master/assets/SPShot.png) (found in assets/) and create a new 2D Sprite with it (you can simply drag-n-drop it in the scene).
+* Save it as a prefab and delete the copy of it in the scene.
 * To spawn the bullet, we'll be heading back to our TankTurret class file.
-* Beside our `public float swizzleSpeed` we'll want a `public GameObject bullet` field for the prefab we'll be instantiating.
-* Next we want to go to TankTurret and add a new input: the spacebar. Rather than using `Input.GetKey()` which tells you whether a key is currently pressed down, we only want to fire one bullet per press. Ergo, use `Input.GetKeyDown()` instead. The code looks like this:
+* Create a `public GameObject bullet` field for the prefab we'll be instantiating. Assign it by drag-n-dropping the Bullet prefab in the bullet field of the turret (in the Inspector).
+* Finally, we need to add the code to fire a bullet when the space bar is pressed. Rather than using `Input.GetKey()` which tells you whether a key is currently pressed down, we only want to fire one bullet per press. Use `Input.GetKeyDown()` instead:
+
 ```
 if (Input.GetKeyDown(KeyCode.Space))
 {
-	Instantiate(bullet, transform.position, transform.rotation);
+	GameObject prefab = Instantiate(bullet, transform.position, transform.rotation);
 }
 ```
-So when space is hit, we're calling a Unity function `Instantiate(GameObject, Vector3, Quaternion)`, where the GameObject parameter is what we're cloning, and the Vector3 and Quaternion are the position and rotation we want it to spawn at.
-* Make sure your bullet speed isn't 0 on your bullet prefab and press play. You should see your tank driving around and shooting off bullets.
 
-**Note**: You can observe that the position where bullets generated in your scene is not from the desired position! Try to find out the reason behind this and do some hack to spawn bullets from the corner of the TankTurret instead of generating it from its centre (Hint: You might need to add a child object to TankTurrent and do some edits to the code in `TankTurret.cs`). [Additional] Also play with the Particle Effects and add some effects that generate like a small blasting effect when ever you fire the bullets from the TankTurret. 
+So when space is hit, we're calling a Unity function `Instantiate(GameObject, Vector3, Quaternion)`, where the GameObject parameter is what we're instantiating, and the Vector3 and Quaternion are the position and rotation we want to initialize the object with (for now, we use the turret position/rotation).
+* Press play. Your tank should now be able to shoot off bullets.
+
+**Note**: Notice that bullets are not coming out from the cannon endpoint (it's obvious if you rotate your turret while shooting). Modify the second parameter of Instantiate() to correct this problem. An alternative solution is to add a child object on the tip of the cannon sprite.
 
 # Memory Management
-After doing all the above stated tasks, go to Unity and hit game play. Start pressing the Space bar continuously. You can observe that the bullets are generated as expected but they keep on getting accumulated in your scene even when they move out of your scene. It is unnecessary to store an object in your game if it is no more needed. Create a timed object destructor for the bullet object that destroys the bullet after a specific time it gets generated.([HINT](https://forum.unity3d.com/threads/add-and-remove-components-by-scripting.33039/))
+Go to Unity and hit Play. Press the Space bar several times. Notice that the bullets are generated as expected but they keep on accumulating in your scene even when they move out of your scene (see the hierarchy). It is unnecessary to store objects that are not used anymore and the memory of the computer can end up full.
+* Destroy for the bullet instance a few seconds after it is fired.
 
-# Counting Shots with UI
-In this section, let us tinker with the UI part of the games.
-* In the hierarchy window, click on Create -> UI -> Text. It will generate two objects named Canvas (with a child object named Text) and a EventSystem. Check the Unity Documentation, to learn more about their capabilities. 
-* Now go to Inspector View for the Text object. 
-* In the Rect Transform component, click on Anchor Presets. It will show a pop down with all possible anchoring positions for the Text in your UI. 
-* Now press Shift+Alt and click on the position where you want to see your text in the UI.
-* Now go to Text component and do some of the following changes: Text (Bullets: 0), Font Style (Bold), Font Size (25), Alignment (Centre, Centre), Horizontal Overflow (Overflow), Vertical Overflow (Overflow), Color (White). You are encouraged to play with those settings and for details you can read Unity's documentation.
-* **Changing UI Text through script**: For this part, you need to edit the code in the `TankTurret.cs`. Add an integer for bullet count which will increment by one upon firing a bullet. Add a variable referring to the gameObject Text. In the Update() function, add a line of code that will refresh the text in the UI's Text object for every frame. 
-
-**Demo**: The demo for the following lab can be seen in the following [link](https://github.com/ataiya/igd/blob/master/demos/Lab02_demo.mov).
-
-Happy Gaming!!! 💯 
+```
+if (Input.GetKeyDown(KeyCode.Space))
+{
+	GameObject prefab = Instantiate(bullet, transform.position, transform.rotation);
+	Destroy(prefab, 3);
+}
+```

@@ -1,28 +1,31 @@
 # Pre-Lab work:
 The following things are expected from the students before coming into the lab.
-* [Mandatory] Complete the Lab 1.
-* [Advised] Read this material before coming into lab.
-* [Grading] Remember that if you don't complete the work by the end of lab session, you need to complete it within two weeks!
+* We recommend reading this material before the lab, and to have completed lab 1.
+* Remember that if you don't complete the work by the end of lab session, you need to complete it within two weeks.
+* Print out this page and bring it to the lab.
 
 # Hierarchy Window / Scene Graph
-In the previous lab, you got some hands-on experience with Unity Software. In that lab, we mentioned about various types of layouts (Window -> Layouts -> ...), the recommended practices for organising your projects in the Unity, Scene Hierarchy, Inspector, MonoDevelop, writing and debugging C# code. The hierarchy view essentially functions as a Scene Graph.
+In the previous lab, you got some hands-on experience with Unity Software. In that lab, we mentioned the recommended practices for organizing your projects in Unity, Scene Hierarchy, Inspector, MonoDevelop, writing and debugging C# scripts. The hierarchy view essentially functions as a Scene Graph.
 
-To understand the Scene Graph, let us go with the example of [Solar System](https://r4ghu.github.io/SolarSystemUnityTest/). The Moon revolves around the Earth and the Earth revolves around the Sun. All the Moon, Earth and Sun rotate around themselves. For simplicity, assume that Sun is stable at a fixed position (the origin) in the galaxy(global coordinate space). The Earth is revolving around the Sun (the origin). So the position of the earth is changing over time in the global coordinate space. Now, the moon has to revolve around the Earth. So, the point around which the moon rotates actually changes over time w.r.t global coordinate space, but it is a fixed position w.r.t moon's local coordinates (per say, it is the origin for moon's revolution). And the transformation of the Earth (parent) also has some affect on the transformation of the Moon (child).
+To understand the Scene Graph, let's take the example of a tank. The tank is made is several parts that can move relatively to each other. For instance, the turret can rotate without the body, but when the body moves forward, the turret moves as well. This can be seen as a hierarchy where the tank's body is the parent of the turret. It means that the transform of the tank's body affects the the turret's transform but not vice versa.
  
 In Unity, every GameObject possess a world-space position and a local-space position, contained within the GameObject's Transform component. The local-space coordinate is the GameObject's location relative to its parent. The same goes for the GameObject's local and global rotation, as well as its scale.
 
-**Try doing**: GameObject -> Create Empty Child in the editor twice. You should have two empty game objects (possessing nothing other than a transform) with one as a child to the other. Briefly try moving and rotating them to see how they behave.
-
 # Using a Parent-Child Relationship
-The very simple analogy for parent-child relationship is to make an object stick to another object as it moves around. In our case, we're going to use this relationship to fix the TankTurret to the TankBody.
 
-You can use the work you completed in Lab01 as a starting material for Lab02. 
-* Remove the Player gameObject that you created in the previous lab.
-* Download the following sprites {TankBody.png, TankTurret.png} and import them into Unity.
+Use the work you completed in Lab01 as a starting material.
+* Remove the Tank gameObject that you created in the previous lab.
+* Download the following sprites {[TankBody.png](https://github.com/ataiya/igd/blob/master/assets/TankBody.png?raw=true), [TankTurret.png](https://github.com/ataiya/igd/blob/master/assets/TankTurret.png?raw=true)} and import them into Unity.
 
-![Tank Body](https://github.com/ataiya/igd/blob/master/assets/TankBody.png)
+![Tank Body]()
 
 ![Tank Turret](https://github.com/ataiya/igd/blob/master/assets/TankTurret.png)
+Create Empty Child in the editor twice. You should have two empty game objects (possessing nothing other than a transform) with one as a child to the other. Briefly try moving and rotating them to see how they behave.
+
+
+The very simple analogy for parent-child relationship is to make an object stick to another object as it moves around. In our case, we're going to use this relationship to fix the TankTurret to the TankBody.
+
+
 
 * Create the player gameObject with the TankBody sprite. Now make another gameObject using TankTurret sprite.
 * In the hierarchy view, drag and drop the TankTurret gameObject onto the TankBody gameObject to make it a child of TankBody. 

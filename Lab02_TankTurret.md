@@ -1,3 +1,5 @@
+![](https://github.com/ataiya/igd/raw/master/assets/lab2.gif?raw=true\)
+
 # Pre-Lab work:
 The following things are expected from the students before coming into the lab.
 * We recommend reading this material before the lab, and to have completed lab 1.

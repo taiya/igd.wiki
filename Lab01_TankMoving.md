@@ -44,7 +44,7 @@ If you moved the camera object around at all earlier, make sure you set the valu
 
 ![](https://docs.unity3d.com/uploads/Main/ProjectWindowCallout.png)
 
-Lastly, below the scene/game viewport is the project's Assets window. This is where the assets you have imported into your project are listed. It reflects the content of the Assets folder inside your project's folder.
+Below the scene/game viewport is the project's Assets window. This is where the assets you have imported into your project are listed. It reflects the content of the Assets folder inside your project's folder.
 
 ### Console window
 

@@ -8,6 +8,8 @@ In this lab, you will:
 - learn about GameObjects, Components, Sprites
 - implement your first C# script to animate an object
 
+Tutorials and documentation is available at: [https://unity3d.com/](https://unity3d.com/)
+
 ## Creating a New Project
 
 To create a new project in Unity, simply launch the program. At first you should be presented with a list of recent projects. In the top right there will be a NEW button which you should click on now.
@@ -86,10 +88,10 @@ There's three things to note here:
 - There is a Start() function
 - There is an Update() function
 
-MonoBehaviour is the base class of every GameObject component Unity has. It's a base class of the Camera component your camera had and a base class of the Sprite Renderer component where we dragged-and-dropped our images earlier. To create a component which can be attached to a GameObject, you need to inherit from this class. Components can also be accessed using the getComponent() function:
+MonoBehaviour is the base class of every GameObject component Unity has. It's a base class of the Camera component your camera had and a base class of the Sprite Renderer component where we dragged-and-dropped our images earlier. To create a component which can be attached to a GameObject, you need to inherit from this class. Note that the script filename and the class name must match. All the components that you can find in the Inspector can also be accessed using the getComponent() function:
 
 ```
-Transform hinge = gameObject.GetComponent<Transform>();
+Transform transform = gameObject.GetComponent<Transform>();
 ```
 
 Start() and Update() are both events that MonoBehaviour classes have access to. Start() will run the code inside its function at the game's start. Update() will run the code inside its function once every single frame. (Optional: For an exhaustive list of every event and its execution order, see [this Unity manual page.](https://docs.unity3d.com/Manual/ExecutionOrder.html))
@@ -179,11 +181,6 @@ transform.up is a unit vector of length 1, Time.deltaTime is the amount of secon
 Tanks are more efficient on the ground. If you complete this lab with time to spare, try figuring out how to use the below sprite as a tiled background for your game.
 
 ![Background Sprite](https://github.com/ataiya/igd/blob/master/assets/Dirt.png)
-
-## Further Material
-- [Transform class API](https://docs.unity3d.com/ScriptReference/Transform.html)
-- [Unity's official learning portal](https://unity3d.com/learn)
-- [Unity interface overview](https://youtu.be/D7v2pjke5sc)
 
 ## Saving the project into your workspace
 In order to save your projects in your personal network mounted hdrive in OSX so that you can access them from any machine in the lab please follow the steps given below.

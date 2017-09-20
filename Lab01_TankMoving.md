@@ -86,7 +86,11 @@ There's three things to note here:
 - There is a Start() function
 - There is an Update() function
 
-MonoBehaviour is the base class of every GameObject component Unity has. It's a base class of the Camera component your camera had and a base class of the Sprite Renderer component where we dragged-and-dropped our images earlier. To create a component which can be attached to a GameObject, you need to inherit from this class.
+MonoBehaviour is the base class of every GameObject component Unity has. It's a base class of the Camera component your camera had and a base class of the Sprite Renderer component where we dragged-and-dropped our images earlier. To create a component which can be attached to a GameObject, you need to inherit from this class. Components can also be accessed using the getComponent() function:
+
+```
+Transform hinge = gameObject.GetComponent<Transform>();
+```
 
 Start() and Update() are both events that MonoBehaviour classes have access to. Start() will run the code inside its function at the game's start. Update() will run the code inside its function once every single frame. (Optional: For an exhaustive list of every event and its execution order, see [this Unity manual page.](https://docs.unity3d.com/Manual/ExecutionOrder.html))
 
@@ -139,23 +143,22 @@ Try your game. The tank is now able to move anywhere! But maybe it is going too 
 
 In order to adjust the speed of our tank, we could tune the constants that we use in our code but there is a more convenient way to do it than to go back and forth between Unity and the IDE.
 
-Start by declaring 3 public fields inside our new TankMovement class:
+Start by declaring a public field inside our new TankMovement class:
 
 ```
 public class TankMovement : MonoBehaviour {
 
 	public float forwardMovement;
-	public float backwardMovement;
-	public float turnRate;
 
 	...
 }
 ```
 
-These variables are accessible directly from the Unity UI! In the Inspector, go to your script component and you should see it. This is a super easy way of using the same script on lots of objects but giving them different parameters. By changing the values of forwardMovement, backwardMovement, and turnRate on this object, you are ONLY changing them for this one object. Now let's replace our constants with these variables in our code.
+This variable is accessible directly from the Unity UI!
+In the Inspector, go to your script component and you should see it. This is a super easy way of using the same script on lots of objects but giving them different parameters. By changing the value of forwardMovement on this object, you are only changing it for this one object. Now let's replace our constant with this variable in our code.
 
 ```
-gameObject.transform.position += gameObject.transform.up * forwardMovement; // Same thing for the other actions
+gameObject.transform.position += gameObject.transform.up * forwardMovement;
 ```
 
 You can now easily tune the speed of our tank directly in the Unity window. But don't forget that values that are set while playing are only temporary.

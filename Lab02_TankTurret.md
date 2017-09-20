@@ -1,4 +1,4 @@
-![](https://github.com/ataiya/igd/raw/master/assets/lab2.gif?raw=true\)
+![](https://github.com/ataiya/igd/raw/master/assets/lab2.gif?raw=true)
 
 # Pre-Lab work:
 The following things are expected from the students before coming into the lab.

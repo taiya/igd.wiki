@@ -16,7 +16,9 @@ Clicking the new button takes you to the project creation screen. Give your proj
 
 Once you have clicked "Create Project", you should be presented with the Unity editor.
 
-## Navigating the Editor
+## Unity's User Interface
+
+A video presentation of Unity's interface is available here: [https://youtu.be/D7v2pjke5sc](https://youtu.be/D7v2pjke5sc)
 
 ### The Hierarchy window
 

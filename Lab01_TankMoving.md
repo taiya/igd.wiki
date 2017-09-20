@@ -62,7 +62,7 @@ To import a sprite to Unity, you have to import it into your project's Assets fo
 
 After importing the sprite, click on it in the Unity editor in the project assets folder view. You'll see to the right that the inspector shows its import settings. Right now the texture type should be "Sprite (2D and UI)" and we shouldn't have to change anything. Just something important to note for future use.
 
-Now that the sprite is imported, select your sprite object "Tank" using the hierarchy. Drag and drop the image from the Assets window over to the box where it says "None (Sprite)". Doing this will assign the field's value to the drag-and-dropped image.
+Now that the sprite is imported, select your sprite object "Tank" using the hierarchy. Drag and drop the image from the Assets window over to the box where it says "None (Sprite)". Doing this will assign the field's value to the drag-and-dropped image. An faster way to do this is to directly drag-n-drop a sprite from the Asset window to the Scene or Hierarchy window.
 
 ## Saving the Scene
 

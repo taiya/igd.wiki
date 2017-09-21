@@ -1,8 +1,8 @@
-#Introduction
+# Introduction
 
 In this lab you will use the provided skeleton project in lab04_ColliderTypes. When you first run the game you should see an object counter, fps counter, and instructions. Note that when you spawn objects with the mouse they will not yet interact with each other or the floor.
 
-#Adding Colliders
+# Adding Colliders
 
 In order to make the objects interact with each other and the scene they need to have colliders. In this case, the objects are being created from prefabs so we need to add our collider components to the prefabs. The four provided prefabs can be found in the Prefabs folder in the assets panel. Start by adding a CircleCollider2D to each. **Make sure you use the 2D physics components.**
 
@@ -18,7 +18,7 @@ Once you have made your changes to this object press the _apply_ button in the i
 
 ![](https://github.com/ataiya/igd/blob/master/assets/apply_prefab.png?raw=true)
 
-#Performance
+# Performance
 
 Now that your objects can interact with each other, run the game and try spawning many into the scene. Take note of how many objects it takes to make the fps drop below 20 when using the circle colliders. 
 
@@ -26,7 +26,7 @@ Now add box colliders to the objects. Make sure to uncheck the circle colliders 
 
 Finally, repeat the process with polygon colliders. What difference do you notice between the performance of the different types? How accurately does each type behave?
 
-#Collision Resolution
+# Collision Resolution
 
 Now that we've seen how the Unity built-in colliders work, let's try to implement our own circle collider. In the project scripts folder there is a component script called CustomCollider.cs. Add this component to each of the prefabs and disable any other colliders you added. Make sure that the _Override Detection_ option is initially set to false for each.
 
@@ -67,11 +67,11 @@ Inside, add code that resolves the detected collision with a teleportation and a
     transform.position += Vector3.up * (radius - transform.position.y);
     rigidbody.AddForce ((1 + cor) * Vector2.up * Mathf.Abs (rigidbody.velocity.y) * rigidbody.mass, ForceMode2D.Impulse);
 
-#Collision Detection
+# Collision Detection
 
 As a bonus, you can also implement detection of collisions between circles. To do so, set the _Override Detection_ option on the CustomCollider component to true for each prefab, then fill out the last TODO section. For each possible pair, you need to check whether the circles are overlapping, then call ResolveCollision on each with the other as an argument.
 
 Once you get this working, check again to see how many objects it takes to get the fps below 20. What is different between this algorithm and the built-in collision detection that makes it so much slower?
 
-#Switching Colliders
+# Switching Colliders
 Add the ColliderSwitcher.cs script to each prefab to switch between various colliders.

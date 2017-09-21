@@ -9,7 +9,7 @@ Download and open the skeleton project for this lab. When you first run the game
 
 TL;DR: Note that right now, when you spawn objects they will not yet interact with each other or the floor. In order to make the objects interact with each other and the scene they need to have colliders. In this case, the objects are being created from prefabs so we need to add our collider components to the prefabs. The four provided prefabs can be found in the Prefabs folder in the assets panel. Start by adding a ``CircleCollider2D`` to each. **Make sure you use the 2D physics components.**
 
-# Evaluating the performance of various built-in colliders
+# Evaluating the performance of built-in colliders
 - **Objective** understand the computational efficiency of various collider types
 - Add {circle, box, polygon} colliders to your object (at most one per shape)
 - Examine the result that you see on screen for each variant

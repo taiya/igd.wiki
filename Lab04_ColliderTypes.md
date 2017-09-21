@@ -2,11 +2,10 @@
 
 In this lab you will use the provided skeleton project in lab04_ColliderTypes. When you first run the game you should see an object counter, fps counter, and instructions. Note that when you spawn objects with the mouse they will not yet interact with each other or the floor.
 
-# Adding Unity's Colliders to an Object
-
+# Adding a built-in collider to an object
 In order to make the objects interact with each other and the scene they need to have colliders. In this case, the objects are being created from prefabs so we need to add our collider components to the prefabs. The four provided prefabs can be found in the Prefabs folder in the assets panel. Start by adding a ``CircleCollider2D`` to each. **Make sure you use the 2D physics components.**
 
-# Collider Performance
+# Evaluating the performance of various built-in colliders
 - **Objective** understand the computational efficiency of various collider types
 - Question: how many objects it takes to make the FPS drop below 20 when using:
    - circle colliders
@@ -17,14 +16,12 @@ In order to make the objects interact with each other and the scene they need to
 TL;DR: Now that your objects can interact with each other, run the game and try spawning many into the scene (use right mouse click). Take note of how many objects it takes to make the fps drop below 20 when using the **circle** colliders. Now add **box** colliders to the objects. Make sure to uncheck the circle colliders so that both aren't used at the same time, But don't delete them as we will need them later. Again, see how many objects can be added to the scene before seeing the same reduction in performance. Finally, repeat the process with **polygon** colliders. What difference do you notice between the performance of the different types? How accurately does each type behave?
 
 # Manual Collision Resolution
-
 - **Objective** disable Unity's built-in colliders and implement our owns.
 - Disable all the colliders you had previously added
 - Add the ``CustomCollider.cs`` from the scripts folder to each of the prefabs
 - (see tutorial subsections below)
 
 ## Resolution of object/floor interaction (and detection)
-
 - **Objective** modify the physics so that object interact with the floor (but not between each other)
 - Warning: the _Override Detection_ option should be set to false (will be used later)
 - Modify the object's position and velocity to resolve the floor collision

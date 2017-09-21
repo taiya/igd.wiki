@@ -55,8 +55,8 @@ if (transform.position.y < radius) {
 ## Resolution of object/object interaction 
 
 - **Objective** resolve object-object collisions manually
-- Implement teleportation: move each circle away by half the overlap magnitude
-- Implement 
+- teleportation: move each circle away by half the overlap magnitude
+- impulse: in the lecture slides you find the formula for quasi-elastic collision
 
 TL;DR: In the ResolveCollision function you will need to add code that teleports collided objects to prevent them from overlapping, and applies an impulse to each to that changes their direction of motion and satisfies conservation of momentum. A single call to ResolveCollision should only act on the object it was called on, not the _other_ object (as it will be called twice for each colliding pair). The **teleportation** is simple because we only consider circle-circle collisions. Simply move each circle away from the other by half the amount the circles overlap by. Recall that teleportation can be achieved by updating the value in `transform.position`. The **impulse** can be calculated from the change in velocity caused by the collision. This value depends on the masses and velocities of both objects as well as the coefficient of restitution which determines how well the collisions conserve energy. A COR of 1 indicates complete conservation of energy and gives very bouncy collisions, while a COR of 0 gives 'sticky' collisions. You can apply the collision as a discrete change in momentum with the AddForce method.
 

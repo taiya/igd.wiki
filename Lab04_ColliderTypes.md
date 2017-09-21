@@ -4,21 +4,7 @@ In this lab you will use the provided skeleton project in lab04_ColliderTypes. W
 
 # Adding Unity's Colliders to an Object
 
-In order to make the objects interact with each other and the scene they need to have colliders. In this case, the objects are being created from prefabs so we need to add our collider components to the prefabs. The four provided prefabs can be found in the Prefabs folder in the assets panel. Start by adding a CircleCollider2D to each. **Make sure you use the 2D physics components.**
-
-You can edit the prefab assets directly, but it may be easier to edit them as instantiated objects in the scene so that you can see the outlines of the colliders. To do this, drag the prefab you want to edit into the scene. The created game object should have a blue highlighted name in the scene hierarchy. Once you have added the collider components you can edit their parameters visually by pressing the _edit collider_ button.
-
-![](https://github.com/ataiya/igd/blob/master/assets/edit_collider.png?raw=true)
-
-This control allows you to fit the collider to the object.
-Try to fit the circle colliders to the sprites as closely as possible.
-
-![](https://github.com/ataiya/igd/blob/master/assets/edit_collider_2.png?raw=true)
-
-Once you have made your changes to this object press the _apply_ button in the inspector, then delete the object.
-The changes you made will be saved to the prefab.
-
-![](https://github.com/ataiya/igd/blob/master/assets/apply_prefab.png?raw=true)
+In order to make the objects interact with each other and the scene they need to have colliders. In this case, the objects are being created from prefabs so we need to add our collider components to the prefabs. The four provided prefabs can be found in the Prefabs folder in the assets panel. Start by adding a ``CircleCollider2D`` to each. **Make sure you use the 2D physics components.**
 
 # Collider Performance
 - **Objective** understand the computational efficiency of various collider types
@@ -111,3 +97,19 @@ foreach (var other in otherColliders) {
    }
 }
 ```
+# (Optional) Editing the built in colliders
+- **Objective** manually change the collider associated to an object
+
+TL;DR: You can edit the prefab assets directly, but it may be easier to edit them as instantiated objects in the scene so that you can see the outlines of the colliders. To do this, drag the prefab you want to edit into the scene. The created game object should have a blue highlighted name in the scene hierarchy. Once you have added the collider components you can edit their parameters visually by pressing the _edit collider_ button.
+
+![](https://github.com/ataiya/igd/blob/master/assets/edit_collider.png?raw=true)
+
+This control allows you to fit the collider to the object.
+Try to fit the circle colliders to the sprites as closely as possible.
+
+![](https://github.com/ataiya/igd/blob/master/assets/edit_collider_2.png?raw=true)
+
+Once you have made your changes to this object press the _apply_ button in the inspector, then delete the object.
+The changes you made will be saved to the prefab.
+
+![](https://github.com/ataiya/igd/blob/master/assets/apply_prefab.png?raw=true) 

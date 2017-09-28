@@ -17,11 +17,11 @@ TL;DR As we want to create a physics-based game with gravitational forces, we wa
 
 - **Objective** understand how to set the velocity property of rigid bodies
 - In the Cannon class, add code to fire a meteor
-- Set the velocity of the meteor using `getComponent<RigidBody>().velocity`
+- Set the velocity of the meteor using `getComponent<RigidBody2D>().velocity`
 - Scale the velocity based on the cannon's power
 - Play your game to make sure your meteor is launching correctly
 
-TL;DR We need to initialize the velocity of the meteor. We can access the meteor's `RigidBody` component, which has a `velocity` field. We want to fire the meteor in the direction the cannon is pointed, so we use the cannon's up vector `transform.up`. We also want to scale that velocity according to the cannon's power. More information about the physics engine is available in the [Unity's Documentation](https://docs.unity3d.com/ScriptReference/Rigidbody2D.html).
+TL;DR We need to initialize the velocity of the meteor. We can access the meteor's `RigidBody2D` component, which has a `velocity` field. We want to fire the meteor in the direction the cannon is pointed, so we use the cannon's up vector `transform.up`. We also want to scale that velocity according to the cannon's power. More information about the physics engine is available in the [Unity's Documentation](https://docs.unity3d.com/ScriptReference/Rigidbody2D.html).
 
 # Applying Forces
 

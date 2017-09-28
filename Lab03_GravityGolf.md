@@ -17,7 +17,7 @@ TL;DR As we want to create a physics-based game with gravitational forces, we wa
 
 - **Objective** understand how to set the velocity property of rigid bodies
 - In the Cannon class, add code to fire a meteor
-- Set the velocity of the meteor using `getComponent<RigidBody2D>().velocity`
+- Set the velocity of the meteor using `GetComponent<RigidBody2D>().velocity`
 - Scale the velocity based on the cannon's power
 - Play your game to make sure your meteor is launching correctly
 

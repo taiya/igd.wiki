@@ -26,7 +26,7 @@ TL;DR We need to initialize the velocity of the meteor. We can access the meteor
 # Applying Forces
 
 - **Objective** understand how to apply forces to a RigidBody
-- Use `GameObject.FindGameObjectsWithTag("planet")` to initialize the list of planet instances
+- Use `GameObject.FindGameObjectsWithTag("planet")` to create the list of planet instances
 - Apply gravitational forces from the planets on the meteor
 - Test the game
 

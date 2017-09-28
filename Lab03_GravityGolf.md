@@ -32,3 +32,12 @@ TL;DR We need to initialize the velocity of the meteor. We can access the meteor
 
 TL;DR The mass of a planet is orders of magnitude higher than a meteor's. Hence, meteors are attracted to planets by a [gravitational force](https://en.wikipedia.org/wiki/Standard_gravitational_parameter). We want to have a loop which iterates through every planet in the scene and apply a force to the meteor. We will do it in the `FixedUpdate()` method that is called with a fixed timestep, making it ideal for ensuring that things like physics and AI have consistent behavior. We must obtain the list of all the planets that exist in our scene. Each planet has already been applied the "planet" tag, which makes it easy to find them. To calculate the forces, you will need to compute the distance from the meteor to the planet, and use constants to represent the masses of the objects. `RigidBody` components have a `addForce()` method that you may use.
 
+# Doing the Simulation Yourself
+
+- **Objective** understand how to perform a simple Euler integration physics simulation
+- Disable the Rigidbody2D component on the meteor
+- In the `FixedUpdate()` method, add code that will update the position and velocity of the meteor at each frame
+- Test the game again
+
+TL;DR You need to calculate the total force on the meteor as a sum of the forces from individual planets. You can then use this total force to calculate updated values of position and velocity using the equations from slide 30 of the dynamics slides. Your value of `dt` will be `Time.fixedDeltaTime`, and you can create new variables for velocity and position, or use the ones from the disabled Rigidbody component.
+

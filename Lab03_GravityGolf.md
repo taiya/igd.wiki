@@ -35,9 +35,9 @@ TL;DR The mass of a planet is orders of magnitude higher than a meteor's. Hence,
 # Doing the Simulation Yourself
 
 - **Objective** understand how to perform a simple Euler integration physics simulation
-- Disable the Rigidbody2D component on the meteor
+- Disable the physics on the meteor by unchecking "simulated" in the Rigidbody2D component
 - In the `FixedUpdate()` method, add code that will update the position and velocity of the meteor at each frame
 - Test the game again
 
-TL;DR You need to calculate the total force on the meteor as a sum of the forces from individual planets. You can then use this total force to calculate updated values of position and velocity using the equations from slide 30 of the dynamics slides. Your value of `dt` will be `Time.fixedDeltaTime`, and you can create new variables for velocity and position, or use the ones from the disabled Rigidbody component.
+TL;DR You need to calculate the total force on the meteor as a sum of the forces from individual planets. You can then use this total force to calculate updated values of position and velocity using the equations from slide 30 of the dynamics slides. Your value of `dt` will be `Time.fixedDeltaTime`, and you can create new variables for velocity and position, or use the ones from the disabled Rigidbody component. Note that turning off the built in physics will also disable collision detection.
 

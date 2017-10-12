@@ -1,6 +1,6 @@
 # Introduction
 
-Download and open the skeleton project for this lab. When you first run the game you should see an object counter, fps counter, and HUD instructions. Play the game and try to left/right click the mouse on the game screen.
+Download and open the skeleton project for this lab. Open the scene and run the game. You should see an object counter, fps counter, and HUD instructions. Play the game and try to left/right click the mouse on the game screen.
 
 # Adding a built-in collider to an object
 - **Objective** understand what a collider does.

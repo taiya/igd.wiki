@@ -1,6 +1,6 @@
 # The Game
 
-In this homework you will create a 2.5D tank battle game similar to [Tank Hero](https://youtu.be/jJIYF7aCtPM) where the player controls a tank with the objective of destroying as many AI controlled tanks as possible. Gameplay should take place on a 2D plane but use 3D graphics. The 3D tanks may be constructed as a hierarchy of boxes; custom meshes are not required for the basic part of the assignment. The AI tanks should behave intelligently and aim at the player correctly, taking into account parabolic motion of the projectile.
+In this homework you will create a 2.5D tank battle game similar to [Tank Hero](https://youtu.be/jJIYF7aCtPM) where the player controls a tank with the objective of destroying as many AI controlled tanks as possible. Gameplay should take place on a 2D plane but use 3D graphics and physics. The 3D tanks may be constructed as a hierarchy of boxes; custom meshes are not required for the basic part of the assignment. The AI tanks should behave intelligently and aim at the player correctly, taking into account parabolic motion of the projectile.
 
 The play area should contain obstacles that block bullets and tank movement, and should respawn AI tanks as they are destroyed.
 
@@ -11,12 +11,11 @@ You are provided with a basic starter project in the folder hw02_TankBattle that
 #### The core tasks are as follows:
 Task | Percent Value
 --- | ---
-Implement player tank movement and firing with mouse for aiming, and keyboard for moving | 15%
+Implement player tank movement and firing with mouse for aiming, and keyboard for moving | 20%
 Implement FSM for AI tank behaviour (states for patrolling, attacking, fleeing) | 20%
 Play appropriate audio clips for game events (cannon firing, explosions, etc.) | 10%
 Include particle effects for cannon firing (sparks), explosions (debris), and movement (dust) | 10%
 Include dynamic lighting for explosions and tank headlights | 10%
-Live demo of the game | 5% 
 --- | ---
 Total | 70%
 

@@ -61,7 +61,7 @@ TL;DR: In the ResolveCollision function you will need to add code that teleports
 void ResolveCollision(CustomCollider other) {
    // Teleportation
    var distance = (transform.position - other.transform.position).magnitude;
-   var teleportAmount = (radius + other.radius - distance) / 2;
+   var teleportAmount = (distance - radius - other.radius) / 2;
    transform.position += (transform.position - other.transform.position).normalized * teleportAmount;
    
    // Impulse

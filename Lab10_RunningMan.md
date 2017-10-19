@@ -1,24 +1,37 @@
+![](https://github.com/ataiya/igd/blob/master/assets/ethan.png?raw=true)
+
+
 # Introduction
 
-In this lab you will use the provided skeleton project in lab09_RunningMan. Your objective is to add a simple animated controllable character to the scene, using both the built-in Unity skinned meshes and a custom implementation.
-
-**Note**: You do not need to add any code outside of the marked TODO sections to complete the lab.
+The objective of this lab is to add a simple animated controllable character to the scene, using both the built-in Unity skinned meshes and a custom implementation.
 
 # Importing a Rigged Model
 
-A rigged model can be imported like any other, simply find the model in the assets view and drag it into the scene. Do this for the provided 'Ethan' model in the Standard Assets folder and look at the hierarchy of the resulting object. You should see a 'skeleton' hierarchy of empty objects. Try rotating some of these 'bone' objects and see how they control the deformation of the mesh.
+- **Objective** learn how to import a skinnned character
+- In `Standard Assets/Characters/ThirdPersonCharacter/Models/`, drag-n-drop _Ethan_ in the hierarchy
+- Select a limb in the hierarchy and try rotating it in the scene view
+- Notice how this deforms the mesh
+
+A rigged model can be imported like any other, simply find the model in the assets view and drag it into the scene. Look at the hierarchy of the resulting object. You should see a 'skeleton' hierarchy of empty objects.
 
 # Animation Controllers
 
-To actually animate our mesh we need an Animation Controller, which is a type of asset that describes a state machine where each state corresponds to an animation. The animation controller can be assigned a number of parameters that control the transitions between states. Open the provided `CharacterController` asset and take note of how the states and parameters are set up.
+- **Objective** understand how characters can be controlled
+- Open `CharacterController` and take note of how the states and parameters are set up
+- Drag the controller into the corresponding slot of Ethan's `Animator` component
+- Add the `CharacterControl` script to Ethan to control him with WASD
+- (_optional_) attach the camera to the character by making `CameraTarget` a child of `Ethan`
+- Try it
 
-To use the animation controller, drag it into the controller slot in the `Animator` component on your character game object. Then add the provided `CharacterControl` script to this object. The script will set the parameters of the controller based on input provided with the WASD keys. 
-
-![](https://github.com/ataiya/igd/blob/master/assets/animation_controller.png?raw=true)
+To actually animate our mesh we need an Animation Controller, which is a type of asset that describes a state machine where each state corresponds to an animation. The animation controller can be assigned a number of parameters that control the transitions between states.
 
 # Linear Blend Skinning
 
-The body mesh we use in this lab is a single mesh object, but we need it to deform to match the movements of the animated skeleton. To do this we use a method called vertex skinning, in which each vertex is assigned a subset of bones in the skeleton, each with a corresponding weight. The weights are used to calculate the actual displacement of the vertex as a weighted sum of the displacements calculated using each bone's transformation.
+- **Objective** understand how to implement _Linear Blending Skinning_
+- Drag the `CustomCharacter` prefab into the hierarchy
+- Implement _Linear Blending Skinning_ in `CustomLBSkin`
+
+The body mesh we use in this lab is a single mesh object, but we need it to deform to match the movements of the animated skeleton. To do this we use a method called vertex _skinning_, in which each vertex is assigned a subset of bones in the skeleton, each with a corresponding weight. The weights are used to calculate the actual displacement of the vertex as a weighted sum of the displacements calculated using each bone's transformation.
 
 Unity handles these calculations automatically, but it is useful to implement them yourself to see how they work. You are provided with a `CustomCharacter` prefab which has the scripts and components set up to do this.
 

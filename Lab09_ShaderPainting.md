@@ -4,8 +4,6 @@ The provided project contains a simple painting application. The objective of th
 
 This lab will require you to edit Unity shader files. The shading language syntax is very similar to C and other languages based on it. Your edits will be to the part of the shader program called the fragment shader, which is invoked once for every pixel on the screen to determine that pixel's color. This setup allows us to easily compute the convolution of a function with an image by multiplying a matrix of precomputed values of the function (a kernel) with the pixels of the input image surrounding the output pixel as described [here](https://en.wikipedia.org/wiki/Kernel_%28image_processing%29).
 
-*Note: you do not need to add any code outside of the marked TODO sections to complete the lab.*
-
 # Anti-aliasing
 
 ![](https://github.com/ataiya/igd/blob/master/assets/anti-aliasing.png?raw=true)

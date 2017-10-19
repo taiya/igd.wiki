@@ -10,7 +10,7 @@ This lab will require you to edit Unity shader files. The shading language synta
 
 - **Objective** understand how to implement a simple anti-aliasing
 - In `ShadersCommon`, implement anti-aliasing by computing `subsamplePos`
-- Experiment with different number of samples (`N`) and notice the effect on the visual quality
+- Experiment with different number of samples `N` and notice the effect on the visual quality
 
 Anti-aliasing allows us to avoid aliasing like the above effect where edges appear jagged. This occurs because we are sampling a high-frequency signal (a hard edge) using a lower-frequency set of samples (the pixels) which makes it impossible to distinguish between a smooth curve and jagged curve (aliasing). We can mitigate this by using more than one sample for each pixel, and averaging their values (down-sampling). This method is known as Super-Sample Anti-aliasing. To sample the pixel into a rectangular grid, you can calculate the position of the sub-sample with the following expression:
 

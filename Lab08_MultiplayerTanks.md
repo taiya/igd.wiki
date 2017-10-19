@@ -1,36 +1,36 @@
 # Introduction
 
-In this lab you will use the provided skeleton project in lab07_MultiplayerTanks. Your objective is to add multiplayer capability to tank game from lab05. Specifically, you will implement the client side functionality, and connect your client to a server running in the lab.
-
-## Notes
-
- - Make sure to set the correct server IP address in the NetworkManager object.
-
- - To connect to the server, build and launch a WebGL instance of the project.
-
-# Adding Networked Multiplayer to a Game
-
-## Server/Client Model
-
+In this lab you will learn about how to add networked multiplayer capability to the tank game from lab06. Specifically, you will implement the client side functionality, and connect your client to a server running in the lab. A starting project is provided.
 The network model we will be dealing with in this lab is the client/server model. In this model, there is a single computer (the server) to which all the other computers (the clients) connect. In our case, the clients tell the server about the players' actions, and the server tells the clients about changes in the game state.
 
-## Server Logic
+
+# Receive updates from the server
+
+- **Objective** update the local copy of the game state from the server messages
+- In `NetworkManager.handleMessageClient()`, use the message object to update the local copy of the game state
+- Set the correct IP address in the NetworkManager object (through the Inspector)
+- Connect to the server by launching a WebGL instance of the project
+
+To update the game state of the clients, the server must collect information on all the tanks and bullets in the scene and send it to each client periodically. The server-side logic for this exercise is already implemented, as it must run on a separate machine.
+To send a message between client and server, the message information must be stored in an object that can be 'serialized' into a stream of binary data that may be sent over the network. A serializable message class is provided for each message direction: `ClientToServerMessage` and `ServerToClientMessage`.
+The incoming messages contain three sections: state of the enemy tanks, state of the enemy bullets, and state of the player tank. You need to update the properties of the local copy of each enemy tank and bullet, as well as the player tank (to make sure the client and server stay in agreement on its location, health, etc.). If you wish to avoid duplicating the tank update code you may fill in and use the `ApplyTo` function in the `TankInfo` class.
+
+# Send player's input to the server
+
+- **Objective** understand how to send player's actions to the server
+- In `Player.cs`, set the member variables of `updateMsg` to send information about the player's actions
+- Test and see if other players correctly receive your player's input
 
 In the AI lab, we used an interface that mimicked human input to allow the computer to control tanks. We can now re-use that interface to allow remote control of tanks across the network. To achieve this, the client sends input data for each frame as a message to the server, which then calls the appropriate functions (`MoveForward()`, `TurnToward()`, etc.) on its local copy of the tank object for that player.
 
-To update the game state of the clients, the server must collect information on all the tanks and bullets in the scene and send it to each client periodically.
+# Position interpolation
 
-The server-side logic for this exercise is already implemented, as it must run on a separate machine. This code is included in the skeleton project for your reference.
+- **Objective** learn how to handle a common issue of networked multiplayer games
+- In `NetworkManager.handleMessageClient()`, use `PositionInterpolater.SetTargetPosition()` instead of setting the position of the tanks 
+- In `PositionInterpolater`, interpolate between the local and server positions of the tanks
 
-## Client Logic
-
-To send a message between client and server, the message information must be stored in an object that can be 'serialized' into a stream of binary data that may be sent over the network. A serializable message class is provided for each message direction: `ClientToServerMessage` and `ServerToClientMessage`. You will need to write code that builds each `ClientToServerMessage` to be sent, and code that handles each incoming `ServerToClientMessage`.
-
-For the outgoing messages, you need to fill in the TODO section in player.cs, setting the correct values for fields in `updateMsg`. You do not need to write any code for handling serialization; this is already implemented for you.
-
-For the incoming messages, you need to fill in the TODO sections in NetworkManager.cs. The incoming messages contain three sections: properties of the enemy tanks, properties of the enemy bullets, and properties of the player tank. You need to update the properties of the local copy of each enemy tank and bullet, as well as the player tank (to make sure the client and server stay in agreement on its location, health, etc.). If you wish to avoid duplicating the tank update code you may fill in and use the `ApplyTo` function in the `TankInfo` class.
-
-Note that directly updating the positions of the tanks will make their motion appear choppy due to network delays. A script called `PositionInterpolater` is provided on each tank object that has a method which may be called to update the position smoothly.
+Directly updating the positions of the tanks will make their motion appear choppy due to the frequency of network updates. A script called `PositionInterpolater` is provided on each tank object that has a method which may be called to update the position smoothly.
+Instead of directly setting the position of the tanks to the one given by the server, we can smootly interpolate towards it, over 10 frames for instance. The same thing could be done for other variables of the game's state.
 
 # Preventing Cheating
 

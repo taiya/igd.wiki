@@ -28,9 +28,11 @@ In the AI lab, we used an interface that mimicked human input to allow the compu
 - **Objective** learn how to handle a common issue of networked multiplayer games
 - In `NetworkManager.handleMessageClient()`, use `PositionInterpolater.SetTargetPosition()` instead of setting the position of the tanks 
 - In `PositionInterpolater`, interpolate between the local and server positions of the tanks
+- Try the game and adjust the parameters of the interpolation
+- Modify `PositionInterpolater` and use some extrapolation to predict players' movements
 
 Directly updating the positions of the tanks will make their motion appear choppy due to the frequency of network updates. A script called `PositionInterpolater` is provided on each tank object that has a method which may be called to update the position smoothly.
-Instead of directly setting the position of the tanks to the one given by the server, we can smootly interpolate towards it, over 10 frames for instance. The same thing could be done for other variables of the game's state.
+Instead of directly setting the position of the tanks to the one given by the server, we can smoothly interpolate towards it, over 10 frames for instance. The same thing could be done for other variables of the game's state. Another thing to try is to extrapolate the positions. Experiment with different parameters. Which solution gives the best results? Why?
 
 # Preventing Cheating
 

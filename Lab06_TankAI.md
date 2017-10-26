@@ -16,7 +16,7 @@ The patrolling state will represent the "idle" behavior of the tanks. We don't w
 
     do {
         // Generate a random direction dir
-    } while (Vector3.Dot (dir, target) > 0);
+    } while (Vector3.Dot (dir, target) < 0);
 
 Now we need to make the tank actually move in this direction. You can use the `tank.MoveForward()` and `tank.TurnToward()` methods for this. Don't worry about waiting to finish turning before moving; it is fine to do both at the same time for this lab, but think about how a hierarchical state machine could accomplish this.
 

@@ -1,5 +1,5 @@
 # Final Project
-This final assignment is an open ended project. Its purpose is to give you the chance to put together everything that you have learnt in this semester, and develop a complete interactive application. It is worth 30% of your grade and done in a group of three; clearly we do not require 6x the effort of hw1/hw2, but developing your project so that it is roughly 4x more complex than your individual homework gives you an idea of how much we expect. **The live demos will take place on Thursday April 13th from 9:00am to 2:30pm**
+This final assignment is an open ended project. Its purpose is to give you the chance to put together everything that you have learnt in this semester, and develop a complete interactive application. It is worth 30% of your grade and done in a group of three; clearly we do not require 6x the effort of hw1/hw2, but developing your project so that it is roughly 4x more complex than your individual homework gives you an idea of how much we expect. **The live demos will take place on Monday Dec 11th**
 
 ## Grading Rubric
 Primary | Secondary | Percent Value
@@ -26,9 +26,9 @@ For the project report we expect a 2-pager, 2-column, single-spaced layout. You 
 
 Phase | Due Date | Secondary
 --- | --- | ---
-Phase1 | March 14th | project design and end goal
-Phase2 | March 28th | initial gameplay
-Phase3 | April 11th | final report due (+video)
+Phase1 | Nov 17th | project design and end goal
+Phase2 | Nov 30th | initial gameplay
+Phase3 | Dec 8th | final report due (+video)
 
 ## Hall of fame
 The top-3 projects (webgl + video) have the chance to be published in the class's _hall of fame_ webpage
